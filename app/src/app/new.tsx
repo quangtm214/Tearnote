@@ -10,7 +10,7 @@ import {
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { router, useNavigation } from 'expo-router';
+import { router } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
 import { useRef, useState } from 'react';
 import {
@@ -141,10 +141,11 @@ export default function NewEntryScreen() {
 
   // Confirm before leaving (Cancel, system Back) with unsaved text, photos or a recording: in-app photos
   // and recordings cannot be recovered. Intensity, Tags and time take seconds to redo, so they do not count.
-  const navigation = useNavigation();
+  // `repeat()`, not `navigation.dispatch(data.action)`: the route is still blocked, so expo-router 58 blocks the
+  // action again and calls back here in a loop ("Maximum update depth exceeded" on Save).
   const dirty = reflection.trim() !== '' || photos.length > 0 || recordingUri !== null || isRecording;
-  usePreventRemove(dirty, ({ data }) => {
-    if (saved.current) return navigation.dispatch(data.action); // already saved: leave without asking
+  usePreventRemove(dirty, ({ repeat }) => {
+    if (saved.current) return repeat(); // already saved: leave without asking
     setDialog({
       question: t.newEntry.leaveQuestion,
       detail: t.newEntry.leaveDetail,
@@ -152,7 +153,7 @@ export default function NewEntryScreen() {
       keepLabel: t.newEntry.keepWriting,
       onConfirm: async () => {
         if (isRecording) await recorder.stop().catch(() => {}); // release the mic before leaving
-        navigation.dispatch(data.action);
+        repeat();
       },
     });
   });

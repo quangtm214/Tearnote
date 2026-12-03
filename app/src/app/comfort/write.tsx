@@ -1,4 +1,4 @@
-import { router, useFocusEffect, useNavigation } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -42,15 +42,14 @@ export default function WriteComfortScreen() {
   const fieldY = useRef({ body: 0, tags: 0 });
 
   // Losing a draft to an accidental Back hurts as much as losing a Reflection: confirm before leaving.
-  // Opening the account modal is a push, not a leave, so it does not ask.
-  const navigation = useNavigation();
-  usePreventRemove(body.trim() !== '' && !done, ({ data }) =>
+  // Opening the account modal is a push, not a leave, so it does not ask. Why `repeat()`: new.tsx.
+  usePreventRemove(body.trim() !== '' && !done, ({ repeat }) =>
     setDialog({
       question: t.write.leaveQuestion,
       detail: t.write.leaveDetail,
       confirmLabel: t.common.leave,
       keepLabel: t.write.keepWriting,
-      onConfirm: () => navigation.dispatch(data.action),
+      onConfirm: repeat,
     }),
   );
 
