@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { z } from 'zod';
 
 import { tagLabels, t } from '@/i18n';
-import { isRealAccount, supabase } from '@/supabase';
+import { isRealAccount, supabase, withTimeout } from '@/supabase';
 import { album, pencil, space, text } from '@/theme';
 import { ScreenFooter, FAB_CLEARANCE, fabScrollProps, LinkRow, Loading, ConfirmDialog, SecondaryButton, ComfortCard, TopBar, leave, showSnackbar, type ConfirmRequest } from '@/ui';
 import { myComfortRows } from '@/validation';
@@ -27,20 +27,27 @@ export default function MyComfortsScreen() {
   const [dialog, setDialog] = useState<ConfirmRequest | null>(null);
 
   const load = useCallback(async () => {
-    if (!(await isRealAccount())) return setItems('signedOut');
-    const { data, error } = await supabase
-      .from('comforts')
-      .select('id, body, tags, status')
-      .order('created_at', { ascending: false });
+    try {
+      // 15s for the whole load: without it a flaky network leaves "Loading…" up for over a minute.
+      await withTimeout(
+        (async () => {
+          if (!(await isRealAccount())) return setItems('signedOut');
+          const { data, error } = await supabase
+            .from('comforts')
+            .select('id, body, tags, status')
+            .order('created_at', { ascending: false });
 
-    const rows = myComfortRows.safeParse(data);
-    if (error || !rows.success) {
+          const rows = myComfortRows.safeParse(data);
+          if (error || !rows.success) throw new Error('load');
+          setError(null);
+          setItems(rows.data);
+        })(),
+        15_000,
+      );
+    } catch {
       setError(t.myComforts.loadError);
       setItems([]);
-      return;
     }
-    setError(null);
-    setItems(rows.data);
   }, []);
 
   // On focus, so it reloads when coming back from the account modal.
