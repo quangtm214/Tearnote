@@ -61,6 +61,8 @@ const BACKDATE_MINUTES = [0, 60, 180, 60 * 24];
 
 const INTENSITY_LEVELS = [1, 2, 3, 4, 5];
 const clamp = (n: number) => Math.min(5, Math.max(1, n));
+/** dp a finger may drift and still count as a tap — Android's default touch slop. */
+const TOUCH_SLOP = 8;
 
 /** Attachment limits per Entry — enforced only here, the DB has no CHECK (docs/db.md). */
 const MAX_PHOTOS = 3;
@@ -127,6 +129,8 @@ export default function NewEntryScreen() {
   // (while dragging, locationX may be relative to whatever view is under the finger, not the bar).
   const sliderWidth = useRef(0);
   const sliderLeft = useRef(0);
+  // Where the current touch went down (page dp), and whether it has become a horizontal drag. null: no touch.
+  const touchStart = useRef<{ x: number; y: number; dragging: boolean } | null>(null);
   const setIntensityAt = (x: number) =>
     sliderWidth.current > 0 && setIntensity(clamp(Math.floor((x / sliderWidth.current) * 5) + 1));
 
@@ -289,20 +293,38 @@ export default function NewEntryScreen() {
             {t.newEntry.howHeavyLabel}
           </Text>
           <View style={styles.row}>
-            {/* Drag or tap, snapping to 5 steps. Never yields to the ScrollView, so a horizontal drag does not scroll. */}
+            {/* Drag or tap, snapping to 5 steps. The value changes only on a tap or a horizontal drag:
+                a vertical swipe that starts on the bar scrolls the form and keeps the value. */}
             <View
               style={styles.slider}
               // Only the bar takes touches, so locationX is always from the bar's left edge.
               pointerEvents="box-only"
               onLayout={(e) => (sliderWidth.current = e.nativeEvent.layout.width)}
               onStartShouldSetResponder={() => true}
-              onMoveShouldSetResponder={() => true}
-              onResponderTerminationRequest={() => false}
+              // Let the ScrollView take the touch until it becomes a horizontal drag.
+              onResponderTerminationRequest={() => !touchStart.current?.dragging}
               onResponderGrant={(e) => {
-                sliderLeft.current = e.nativeEvent.pageX - e.nativeEvent.locationX;
-                setIntensityAt(e.nativeEvent.locationX);
+                const { pageX, pageY, locationX } = e.nativeEvent;
+                sliderLeft.current = pageX - locationX;
+                touchStart.current = { x: pageX, y: pageY, dragging: false };
               }}
-              onResponderMove={(e) => setIntensityAt(e.nativeEvent.pageX - sliderLeft.current)}
+              onResponderMove={(e) => {
+                const start = touchStart.current;
+                if (!start) return;
+                const dx = Math.abs(e.nativeEvent.pageX - start.x);
+                if (dx > TOUCH_SLOP && dx > Math.abs(e.nativeEvent.pageY - start.y)) start.dragging = true;
+                if (start.dragging) setIntensityAt(e.nativeEvent.pageX - sliderLeft.current);
+              }}
+              onResponderRelease={(e) => {
+                const start = touchStart.current;
+                touchStart.current = null;
+                if (start && (start.dragging || Math.abs(e.nativeEvent.pageY - start.y) <= TOUCH_SLOP)) {
+                  setIntensityAt(e.nativeEvent.pageX - sliderLeft.current);
+                }
+              }}
+              onResponderTerminate={() => {
+                touchStart.current = null;
+              }}
               accessible
               accessibilityRole="adjustable"
               accessibilityLabel={t.newEntry.intensityLabel}
