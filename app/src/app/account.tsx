@@ -83,10 +83,16 @@ export default function AccountScreen() {
     setPassword(value);
   };
 
+  // The snackbar vanishes after 3s: also leave the error on the form so it stays readable.
+  const offline = () => {
+    showSnackbar(t.common.networkError, 'offline');
+    setServer({ field: 'form', message: t.common.networkError });
+  };
+
   const report = (error: AuthError, fallback: string) => {
     const message = authErrorText(error, fallback);
     const field = authErrorField(error);
-    if (!field) return showSnackbar(message, 'offline');
+    if (!field) return offline();
     const exists = error.code === 'email_exists' || error.code === 'user_already_exists';
     setServer({ field, message, exists });
     AccessibilityInfo.announceForAccessibility(message);
@@ -162,7 +168,7 @@ export default function AccountScreen() {
     try {
       await (mode === 'signIn' ? signIn() : create());
     } catch {
-      showSnackbar(t.common.networkError, 'offline');
+      offline();
     } finally {
       setBusy(false);
       setUnlocking(false);
@@ -185,7 +191,7 @@ export default function AccountScreen() {
       if (error) report(error, t.account.resetError);
       else showSnackbar(t.account.resetSent);
     } catch {
-      showSnackbar(t.common.networkError, 'offline');
+      offline();
     } finally {
       setBusy(false);
     }
@@ -203,7 +209,7 @@ export default function AccountScreen() {
       if (error) report(error, t.account.createError);
       else showSnackbar(t.account.resent);
     } catch {
-      showSnackbar(t.common.networkError, 'offline');
+      offline();
     }
   }
 
