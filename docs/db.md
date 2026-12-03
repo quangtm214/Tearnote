@@ -68,7 +68,7 @@ Lời động viên ẩn danh, bản gốc, bằng ngôn ngữ người viết.
 | `source_lang` | lang | not null | Luôn dịch từ đây, không dịch chuyền. Người viết chọn trên màn viết, mặc định là ngôn ngữ app |
 | `tags` | text[] | not null, 1–2 phần tử | Mỗi id phải có trong `tags` (trigger `check_tag_ids`, chỉ kiểm tồn tại, không kiểm `active`) |
 | `status` | comfort_status | not null, default `pending` | `pending` chính là hàng đợi duyệt |
-| `mod_note` | text | | Lý do khi từ chối; `flag: …` = batch đẩy sang admin, vẫn `pending` (xem [Batch đêm](#batch-đêm)) |
+| `mod_note` | text | | Lý do khi từ chối; `flag: …` = batch đẩy sang admin, vẫn `pending`; `flag: reported <lý do>` = người nhận báo cáo (xem [Batch đêm](#batch-đêm)) |
 | `created_at` | timestamptz | not null, default `now()` | |
 
 **Index:** GIN trên `tags` (partial, `status='approved'`) · `(status, created_at)`
@@ -111,6 +111,38 @@ Bảng riêng chứ không phải cột trong `comforts` — thêm ngôn ngữ t
 | `thanked` | boolean | not null, default `false` | **Chỉ admin đọc.** Tác giả không bao giờ thấy con số này |
 
 **Index:** `(recipient_id)`
+
+## `comfort_reports`
+
+Người nhận báo cáo một lời đã nhận (`0007_comfort_reports.sql`). Chỉ `report_comfort()` ghi.
+
+| Cột | Kiểu | Ràng buộc | Ghi chú |
+|---|---|---|---|
+| `comfort_id` | uuid | PK(1/2), FK → `comforts` cascade | |
+| `reporter_id` | uuid | PK(2/2), FK → `auth.users` cascade | Báo một lần là đủ: báo lại cùng lời thì không thêm dòng |
+| `reason` | text | not null, ∈ `worse` `harmful` `mismatch` `personal` `other` | Cùng danh sách trong `report_comfort()` |
+| `created_at` | timestamptz | not null, default `now()` | |
+
+**Index:** `(reporter_id, created_at)` — đếm hạn 10 báo cáo / 24h.
+
+## `comfort_blocks`
+
+Người nhận không bao giờ nhận lời của tác giả này nữa. Không có policy nào: người báo không được biết `author_id`.
+
+| Cột | Kiểu | Ràng buộc | Ghi chú |
+|---|---|---|---|
+| `blocker_id` | uuid | PK(1/2), FK → `auth.users` cascade | Người báo cáo |
+| `author_id` | uuid | PK(2/2), FK → `auth.users` cascade | Tác giả lời bị báo |
+| `created_at` | timestamptz | not null, default `now()` | |
+
+## `report_comfort(comfort_id, reason)`
+
+`security definer`, chỉ `authenticated` gọi được (người dùng anonymous cũng là `authenticated`, nên báo cáo được). Trả `false` nếu lời chưa từng giao cho người gọi; mã lý do lạ ⇒ lỗi `unknown reason: …`; quá 10 báo cáo trong 24h ⇒ lỗi `report limit reached`.
+
+- `mismatch` (lời không hợp chuyện): chỉ ghi báo cáo.
+- Lý do khác: ghi báo cáo, chặn tác giả (`comfort_blocks`), và lời đang `approved` về `pending` với `mod_note = 'flag: reported <lý do>'` — chờ admin. Batch đêm không bao giờ duyệt lại nó vì `batch_moderate` chỉ đổi dòng có `mod_note` null.
+
+Tác giả thấy lời của mình hiện lại "Đang chờ duyệt" nhưng không biết ai báo. 10 / 24h chặn một tài khoản kéo hàng loạt lời của người khác về `pending`; người nhận chỉ nhận 3 lời / 24h nên 10 vẫn đủ cho cả lời cũ.
 
 ## `hotlines`
 
@@ -165,8 +197,10 @@ Bật cho tất cả các bảng.
 | `entries` | chỉ của mình, tài khoản thật | chỉ của mình, tài khoản thật |
 | `hotlines` | ai cũng đọc | chỉ admin |
 | `tags` | ai cũng đọc (`anon`, `authenticated`) | chỉ admin (dashboard / service role); không có policy ghi |
+| `comfort_reports` | không ai (không policy) | chỉ `report_comfort()` |
+| `comfort_blocks` | không ai (không policy) | chỉ `report_comfort()` |
 
-Người nhận không đọc được `comforts`, nên `author_id` không có đường nào ra ngoài. Ẩn danh do RLS giữ, không phải do app quên hiển thị — [ADR 0008](./adr/0008-pool-chi-doc-qua-function.md).
+Người nhận không đọc được `comforts` hay `comfort_blocks`, nên `author_id` không có đường nào ra ngoài. Ẩn danh do RLS giữ, không phải do app quên hiển thị — [ADR 0008](./adr/0008-pool-chi-doc-qua-function.md).
 
 ## `request_comfort()` — đường đọc duy nhất vào pool
 
@@ -194,6 +228,10 @@ language sql security definer set search_path = public, pg_temp as $fn$
       and not exists (
         select 1 from deliveries d
         where d.comfort_id = c.id and d.recipient_id = auth.uid())
+      -- tác giả mà người gọi đã chặn khi báo cáo (report_comfort)
+      and not exists (
+        select 1 from comfort_blocks b
+        where b.blocker_id = auth.uid() and b.author_id = c.author_id)
       -- tối đa 3 Comfort nhận được trong 24h
       and (select count(*) from deliveries d2
            where d2.recipient_id = auth.uid()
@@ -209,7 +247,7 @@ language sql security definer set search_path = public, pg_temp as $fn$
 $fn$;
 ```
 
-Năm rule hàm này enforce: không nhận Comfort của chính mình · không nhận lại cái đã nhận · tối đa 3 lần / 24h · không trả bản chưa dịch sang ngôn ngữ người đọc · Entry có Tag `joy` không fallback về `unknown`. Tag đã ẩn (`active = false`) vẫn match.
+Sáu rule hàm này enforce: không nhận Comfort của chính mình · không nhận lại cái đã nhận · tối đa 3 lần / 24h · không trả bản chưa dịch sang ngôn ngữ người đọc · Entry có Tag `joy` không fallback về `unknown` · không giao lời của tác giả mà người nhận đã chặn (`comfort_blocks`). Tag đã ẩn (`active = false`) vẫn match.
 
 App truyền `p_lang` là ngôn ngữ app đang dùng.
 
@@ -226,6 +264,12 @@ lệnh DDL có `drop`, nên không có dòng trong `supabase_migrations`). Verif
 Entry buồn pool rỗng nhận lời `unknown` · Entry `joy` (kể cả `joy` + buồn) không nhận gì · Tag đã ẩn vẫn match ·
 hết 3/24h không nhận gì · pool rỗng không nhận gì · Tag không tồn tại bị từ chối ở `comforts` và `entries` (23503) ·
 xoá Tag, đổi id, thiếu nhãn `ja`, `kind = 'unknown'` thứ hai, ẩn `unknown` đều bị chặn · Tag hợp lệ mới thêm được.
+
+`0007_comfort_reports.sql` (báo cáo, chặn tác giả, rule 6) đã apply 2026-12-03 qua `apply_migration`. Verify bằng `execute_sql`,
+mọi dữ liệu test rollback: báo lời chưa từng nhận trả `false` · báo `worse` ⇒ `pending` + `flag: reported worse` + chặn tác giả ·
+báo lại cùng lời không thêm dòng · lời khác của tác giả đã chặn không được giao, người chưa chặn thì nhận đúng lời đó ·
+`batch_moderate` không duyệt lại được lời bị báo · `mismatch` chỉ ghi báo cáo · mã lý do lạ, quá 10 / 24h, chưa đăng nhập đều bị chặn ·
+`anon` không có quyền `execute` (42501).
 
 ---
 
@@ -344,7 +388,21 @@ Chạy bằng routine Claude lúc 02:00 giờ Việt Nam, làm theo `supabase/ba
 
 **`mod_note`** vì thế có ba dạng: null (chưa ai xem, hoặc đã duyệt), `flag: <lý do>` (chờ admin), `batch: <lý do>` (batch tự loại); admin tự loại thì ghi gì cũng được. Lý do là mã cố định: `self_harm` `hate` `sexual` `contact` `medical` `spam` `injection` `off_topic` `unsure`.
 
-**Admin duyệt tay** trên Table Editor: `comforts`, lọc `status = pending` và `mod_note` like `flag:%`. Duyệt = đổi `status` sang `approved` / `rejected` (đêm sau batch dịch câu vừa duyệt); muốn batch xem lại thì xoá `mod_note`.
+Ngoài batch, `report_comfort()` ghi `flag: reported <lý do báo cáo>` (mã ở [`comfort_reports`](#comfort_reports)) khi người nhận báo một lời đã duyệt. Batch không đọc, không đổi các dòng này; admin xử lý:
+
+```sql
+-- Hàng chờ báo cáo (cũ nhất trước)
+select c.id, c.body, c.source_lang, c.tags, c.mod_note, r.reason, r.created_at
+  from comforts c join comfort_reports r on r.comfort_id = c.id
+ where c.status = 'pending' and c.mod_note like 'flag: reported%'
+ order by r.created_at;
+-- Giữ lại (đọc thấy không sao): lời quay lại pool; người đã chặn tác giả vẫn không nhận lại
+update comforts set status = 'approved', mod_note = 'admin: kept after report' where id = '<id>';
+-- Gỡ
+update comforts set status = 'rejected', mod_note = 'admin: removed after report' where id = '<id>';
+```
+
+**Admin duyệt tay** trên Table Editor: `comforts`, lọc `status = pending` và `mod_note` like `flag:%`. Duyệt = đổi `status` sang `approved` / `rejected` (đêm sau batch dịch câu vừa duyệt); muốn batch xem lại thì xoá `mod_note` (đừng làm vậy với `flag: reported …`: batch có thể duyệt lại lời người nhận đã báo).
 
 **Hai hàm ghi** (`0005_nightly_batch.sql`), `security definer`, đã revoke khỏi `anon` / `authenticated`:
 

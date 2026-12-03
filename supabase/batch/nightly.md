@@ -18,12 +18,16 @@ Design and reasons: `docs/adr/0011-batch-dem-kiem-duyet-dich.md`, `docs/db.md` �
 - Put text you write into SQL with dollar quoting `$c$...$c$`. If your text contains `$c$`, use
   `$c2$...$c2$` instead. Never use single-quoted strings for text you produced.
 - A failed statement is not a reason to stop: note it and continue with the next row.
+- A Comfort whose `mod_note` starts with `flag: reported` was reported by a reader. It waits for
+  the admin: you never read or change it.
 
 ## 0. Before
 
 ```sql
 select (select count(*) from comforts where status = 'pending' and mod_note is null) as to_moderate,
-       (select count(*) from comforts where status = 'pending' and mod_note like 'flag:%') as flagged,
+       (select count(*) from comforts where status = 'pending' and mod_note like 'flag:%'
+                                        and mod_note not like 'flag: reported%') as flagged,
+       (select count(*) from comforts where status = 'pending' and mod_note like 'flag: reported%') as reported,
        (select count(*) from comforts c cross join unnest(enum_range(null::lang)) l
          where c.status = 'approved' and c.source_lang <> l
            and not exists (select 1 from comfort_translations t
@@ -114,9 +118,9 @@ Run the step 0 query again. Rows beyond the limits stay for the next night.
 End with a short plain-text report, no Comfort bodies in it:
 
 ```
-before: to_moderate=<n> flagged=<n> to_translate=<n>
+before: to_moderate=<n> flagged=<n> reported=<n> to_translate=<n>
 moderated: approved=<n> rejected=<n> (<reason>: <n>, …) flagged=<n> (<reason>: <n>, …)
 translated: <n> inserted, <n> skipped (<ids and why>)
-after:  to_moderate=<n> flagged=<n> to_translate=<n>
+after:  to_moderate=<n> flagged=<n> reported=<n> to_translate=<n>
 errors: <none | statement + error>
 ```
