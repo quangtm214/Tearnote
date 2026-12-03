@@ -70,10 +70,12 @@ export default function SettingsScreen() {
   // Both directions ask first: on uploads private writing (explicit consent, ADR 0004), off deletes the copy.
   function toggleSync() {
     if (switching) return;
+    // Not the default "Keep" (common.keep): it reads as "keep the backup" even when turning it on.
+    const keepLabel = t.settings.syncCancel;
     setDialog(
       syncOn
-        ? { question: t.settings.syncOffQuestion, detail: t.settings.syncOffDetail, confirmLabel: t.settings.syncOff, onConfirm: () => void switchSync(false) }
-        : { question: t.settings.syncOnQuestion, detail: t.settings.syncOnDetail, confirmLabel: t.settings.syncOn, onConfirm: () => void switchSync(true) },
+        ? { question: t.settings.syncOffQuestion, detail: t.settings.syncOffDetail, confirmLabel: t.settings.syncOff, keepLabel, onConfirm: () => void switchSync(false) }
+        : { question: t.settings.syncOnQuestion, detail: t.settings.syncOnDetail, confirmLabel: t.settings.syncOn, keepLabel, onConfirm: () => void switchSync(true) },
     );
   }
 

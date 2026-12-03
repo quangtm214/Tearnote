@@ -169,6 +169,7 @@ const ja: Dictionary = {
     syncOffQuestion: 'バックアップをオフにしますか？',
     syncOffDetail: 'サーバー上のコピーは削除されます。この端末の泣いた記録はそのまま残ります。',
     syncOff: 'オフにしてコピーを削除',
+    syncCancel: 'やめる',
     syncTurnedOn: 'バックアップをオンにしました。',
     syncTurnedOff: 'バックアップをオフにして、コピーを削除しました。',
     syncLocked: 'この端末ではバックアップがロックされています。続けるにはパスワードを入力してください。',
