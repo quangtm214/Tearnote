@@ -30,15 +30,15 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Tearnote uses the microphone so you can add a voice note to a cry. The recording stays on your phone.",
+          "microphonePermission": "Tearnote uses the microphone so you can add a voice note to a cry. It leaves your phone only if you turn on encrypted backup.",
           "enableBackgroundPlayback": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Tearnote opens your photo library so you can add photos to a cry. Photos stay on your phone.",
-          "cameraPermission": "Tearnote uses the camera so you can take a photo for a cry. Photos stay on your phone."
+          "photosPermission": "Tearnote opens your photo library so you can add photos to a cry. They leave your phone only if you turn on encrypted backup.",
+          "cameraPermission": "Tearnote uses the camera so you can take a photo for a cry. It leaves your phone only if you turn on encrypted backup."
         }
       ],
       "expo-secure-store",
