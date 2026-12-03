@@ -175,6 +175,7 @@ const vi = {
     syncOffQuestion: 'Tắt sao lưu?',
     syncOffDetail: 'Bản sao trên máy chủ sẽ bị xoá. Những lần khóc trên máy này vẫn còn nguyên.',
     syncOff: 'Tắt và xoá bản sao',
+    syncCancel: 'Thôi',
     syncTurnedOn: 'Đã bật sao lưu.',
     syncTurnedOff: 'Đã tắt sao lưu và xoá bản sao.',
     syncLocked: 'Bản sao lưu đang khoá trên máy này. Nhập mật khẩu để tiếp tục sao lưu.',

@@ -182,6 +182,7 @@ const en: Dictionary = {
     syncOffQuestion: 'Turn off backup?',
     syncOffDetail: 'The copy on the server will be deleted. The cries on this phone stay as they are.',
     syncOff: 'Turn off and delete copy',
+    syncCancel: 'Never mind',
     syncTurnedOn: 'Backup is on.',
     syncTurnedOff: 'Backup is off and the copy is deleted.',
     syncLocked: 'The backup is locked on this phone. Enter your password to keep backing up.',
