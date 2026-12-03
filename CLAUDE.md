@@ -186,7 +186,7 @@ Không có lệnh verify được thì **nói rõ đã verify bằng cách nào*
 * **Redirect URLs của Supabase Auth có `exp://**` chỉ để test bằng Expo Go.** Trước khi launch bỏ nó khỏi project thật, chỉ giữ scheme của bản build (`tearnote://**`) — wildcard `exp://` cho mọi app Expo Go nhận link đặt lại mật khẩu (PKCE vẫn chặn đổi code ở máy khác, nhưng đừng để cửa mở).
 * **Xoá lần khóc phải xoá cả file** trong `attachments/` (`deleteEntry`). Ba key ja có `\n` (`newEntry.title`, `write.title`, `write.doneTitle`) chỉ dùng một chỗ — dùng lại ở chỗ khác là xuống dòng sai.
 * **fetch của RN không có timeout.** Mọi request Supabase đi qua `fetchWithTimeout` (20 giây) trong `app/src/supabase.ts`;
-  bỏ nó là nút "Nhận một lời" quay mãi khi mất mạng giữa chừng. Kết nối chết vẫn nằm trong pool OkHttp tới khi mở
+  bỏ nó là nút "Nhận một lời" quay mãi khi mất mạng giữa chừng. 20 giây là mỗi request; màn gọi nhiều bước (`getSession` + request) bọc thêm `withTimeout` (`app/src/supabase.ts`): nhận lời 8 giây, "Lời bạn đã viết" 15 giây. Kết nối chết vẫn nằm trong pool OkHttp tới khi mở
   lại app — chỉ sửa dứt điểm được ở native (dev client), không phải trong JS.
 * **Sync không bao giờ xoá lần khóc trên máy vì server thiếu dòng** — chỉ vì tombstone (`planPull` trong
   `app/src/sync.ts`, có test). Server trống (tắt rồi bật lại, lỗi) thì đẩy lại. Đổi luật này là có thể xoá sạch nhật ký.
