@@ -16,7 +16,7 @@ import {
   type ReceivedComfort,
 } from '@/db';
 import { currentLang, t } from '@/i18n';
-import { ensureSession, supabase } from '@/supabase';
+import { ensureSession, supabase, withTimeout } from '@/supabase';
 import { requestSync } from '@/sync';
 import { isJoyOnly } from '@/tags';
 import { album, pencil, space, text } from '@/theme';
@@ -74,12 +74,15 @@ export default function EntryComfortScreen() {
     setRequesting(true);
     AccessibilityInfo.announceForAccessibility(t.entry.searching);
     try {
-      await ensureSession();
-      // Returned in the app language; the pool only includes Comforts that have that translation (docs/db.md).
-      const { data, error } = await supabase.rpc('request_comfort', {
-        p_tags: entry.tags,
-        p_lang: currentLang(),
-      });
+      // 8s for session + request together: fetchWithTimeout's 20s is per request, so an offline user waited 20s+.
+      const { data, error } = await withTimeout(
+        (async () => {
+          await ensureSession();
+          // Returned in the app language; the pool only includes Comforts that have that translation (docs/db.md).
+          return supabase.rpc('request_comfort', { p_tags: entry.tags, p_lang: currentLang() });
+        })(),
+        8_000,
+      );
 
       if (error) {
         // supabase-js reports network errors in `error` with an empty code; a code means the server refused.
