@@ -77,7 +77,9 @@ const ja: Dictionary = {
 
   timeline: {
     title: '泣いた日のこと',
-    empty: 'まだ何もありません。書きたいときだけ、書けば大丈夫です。',
+    introWrite: '泣いたときのことを、書きたいときに記録できます。日記はこの端末に保存され、アカウントは要りません。',
+    introStrangers: '受け取りたいときは、記録を開くと、似た経験をした見知らぬ人から匿名のことばが届きます。',
+    introHelp: (help) => `安全だと感じられないときは「${help}」を。オフラインでも、すぐ電話できる番号が出ます。`,
     newEntry: '書きとめる',
   },
 
@@ -109,10 +111,11 @@ const ja: Dictionary = {
     whyLabel: 'どんなことで？',
     maxTags: (n) => `${n}つまで。選ばなくても大丈夫です。`,
     notesLabel: 'ほかに書きたいことは？',
-    notesPlaceholder: '何を書いてもかまいません。読めるのは自分だけです。',
+    heavyNote: '今、安全だと感じられないなら、ひとりで抱えなくて大丈夫です。',
+    notesPlaceholder: '何を書いてもかまいません。',
     attachLabel: '写真や録音も残す？',
     attachLimit: (photos, minutes) =>
-      `写真は${photos}枚まで、録音は1つ（${minutes}分まで）。この端末の中だけに保存されます。`,
+      `写真は${photos}枚まで、録音は1つ（${minutes}分まで）。`,
     removePhotoQuestion: 'この写真を削除しますか？',
     photoN: (index) => `写真${index}`,
     removePhotoHint: 'タップするとこの写真を削除します',
@@ -136,15 +139,14 @@ const ja: Dictionary = {
     title: 'カレンダー',
     // "10月" does not fit a 22-wide cell at size 14; numbers alone are clear, and the spoken labels keep "月".
     monthLabel: (month) => String(month),
-    monthSummary: (month, days, max) =>
-      `${month}月：泣いた日は${days}日。いちばん強かった日の合計は${max}。`,
+    monthSummary: (month, days) => `${month}月：泣いた日は${days}日。`,
     monthEmpty: (month) => `${month}月：泣いた日はありません。`,
     levelRange: (from, to) => (to === undefined ? `${from}以上` : `${from}から${to}`),
-    legendA11y: (levels) => `1日の強さの合計が大きいほど、色が濃くなります：${levels.join('、')}`,
+    legendA11y: (levels) => `色が濃いほど、たくさん泣いた日：${levels.join('、')}`,
     prevYear: '前の年',
     emptyYear: (year: number) => `${year}年はまだ泣いたことの記録がありません。`,
     nextYear: '次の年',
-    legendTitle: '1日の強さの合計',
+    legendTitle: '色が濃いほど、たくさん泣いた日',
   },
 
   settings: {
@@ -218,7 +220,7 @@ const ja: Dictionary = {
     notFound: '見つかりません',
     notFoundDetail: 'この記録は、もう端末にありません。',
     wordsFromStranger: '見知らぬ人からのことば',
-    noneYet: 'まだ何もはさまれていません。',
+    noneYet: 'まだことばは届いていません。',
     thank: 'ありがとう',
     request: '見知らぬ人からことばを受け取る',
     receivingOff: '見知らぬ人からのことばをオフにしています。設定で変更できます。',

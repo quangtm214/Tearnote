@@ -81,7 +81,10 @@ const vi = {
 
   timeline: {
     title: 'Những lần đã khóc',
-    empty: 'Chưa có gì ở đây. Khi nào muốn ghi thì ghi, không thì thôi.',
+    introWrite: 'Ghi lại những lần bạn khóc, khi nào thấy cần. Nhật ký nằm trong máy bạn, không cần tài khoản.',
+    introStrangers:
+      'Khi muốn, mở một lần khóc đã ghi để nhận một lời ẩn danh từ người lạ từng trải qua chuyện tương tự.',
+    introHelp: (help: string) => `Thấy không an toàn thì bấm “${help}”: có số gọi được ngay, cả khi không có mạng.`,
     newEntry: 'Ghi lại nhật ký',
   },
 
@@ -116,10 +119,11 @@ const vi = {
     whyLabel: 'Vì chuyện gì?',
     maxTags: (n: number) => `Tối đa ${n}. Không chọn cũng được.`,
     notesLabel: 'Muốn ghi thêm gì không?',
-    notesPlaceholder: 'Muốn viết gì thì viết. Chỉ bạn đọc được.',
+    heavyNote: 'Nếu lúc này bạn thấy không an toàn, bạn không phải chịu một mình.',
+    notesPlaceholder: 'Muốn viết gì thì viết.',
     attachLabel: 'Kèm ảnh hay ghi âm?',
     attachLimit: (photos: number, minutes: number) =>
-      `Tối đa ${photos} ảnh và một đoạn ghi âm ${minutes} phút. Chỉ nằm trong máy.`,
+      `Tối đa ${photos} ảnh và một đoạn ghi âm ${minutes} phút.`,
     removePhotoQuestion: 'Bỏ ảnh này?',
     photoN: (index: number) => `Ảnh ${index}`,
     removePhotoHint: 'Bấm để bỏ ảnh này',
@@ -143,15 +147,14 @@ const vi = {
     title: 'Lịch',
     /** Month column labels: cells are ~22 wide, so at most 3 narrow characters. */
     monthLabel: (month: number) => `T${month}`,
-    monthSummary: (month: number, days: number, max: number) =>
-      `Tháng ${month}: khóc ${days} ngày. Ngày nặng nhất, cường độ cộng lại là ${max}.`,
+    monthSummary: (month: number, days: number) => `Tháng ${month}: có ${days} ngày khóc.`,
     monthEmpty: (month: number) => `Tháng ${month}: không có ngày nào khóc.`,
     levelRange: (from: number, to?: number) => (to === undefined ? `từ ${from} trở lên` : `${from} đến ${to}`),
-    legendA11y: (levels: string[]) => `Màu đậm dần theo tổng cường độ trong ngày: ${levels.join(', ')}`,
+    legendA11y: (levels: string[]) => `Càng đậm, ngày đó khóc càng nhiều:${levels.join(', ')}`,
     prevYear: 'Năm trước',
     emptyYear: (year: number) => `Năm ${year} chưa có lần khóc nào.`,
     nextYear: 'Năm sau',
-    legendTitle: 'Tổng cường độ trong ngày',
+    legendTitle: 'Càng đậm, ngày đó khóc càng nhiều',
   },
 
   settings: {
