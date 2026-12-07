@@ -8,9 +8,10 @@ import type { Lang } from './i18n';
  * That table has only one language for `name`/`hours` — add translations before the app reads it
  * (docs/db.md).
  *
- * Within a country: emergency first, then 24h lines, then lines with hours — at midnight the user
- * must see a number they can call right now first. Hours are written as words so screen readers
- * read them correctly. Proper names stay untranslated; descriptions are translated.
+ * Within a country: emergency first, then the adult mental-health line, then under-18 lines in their
+ * own group. Hours are static text; the app never computes whether a line is open now. Hours are
+ * written as words so screen readers read them correctly. Proper names stay untranslated;
+ * descriptions are translated. Every number and its source: docs/hotlines-sources.md.
  */
 type Localized = Record<Lang, string>;
 
@@ -18,9 +19,16 @@ export type Hotline = {
   country: string;
   name: Localized;
   phone?: string;
+  /** Number for text messages; the screen opens `sms:` with it. */
+  sms?: string;
   url?: string;
   hours?: Localized;
+  /** Line for people under 18, shown in its own group. */
+  minor?: true;
 };
+
+/** Date the list was last checked against docs/hotlines-sources.md; shown on the help screen. */
+export const HOTLINES_REVIEWED = '2026-12-07';
 
 const ALL_DAY: Localized = { vi: '24 giờ, mọi ngày', en: '24 hours, every day', ja: '24時間・毎日' };
 const EMERGENCY: Localized = { vi: 'Cấp cứu', en: 'Emergency', ja: '救急' };
@@ -34,16 +42,6 @@ export const HOTLINES_FALLBACK: Hotline[] = [
   {
     country: 'VN',
     name: {
-      vi: 'Tổng đài Quốc gia Bảo vệ Trẻ em',
-      en: 'National Child Protection Hotline',
-      ja: '子ども保護全国ホットライン',
-    },
-    phone: '111',
-    hours: ALL_DAY,
-  },
-  {
-    country: 'VN',
-    name: {
       vi: 'Đường dây nóng Ngày Mai (sức khoẻ tâm thần)',
       en: 'Ngày Mai Hotline (mental health)',
       ja: 'Ngày Mai（心の健康相談）',
@@ -54,6 +52,17 @@ export const HOTLINES_FALLBACK: Hotline[] = [
       en: 'Wednesday to Sunday, 13:00–20:30',
       ja: '水曜〜日曜、13:00〜20:30',
     },
+  },
+  {
+    country: 'VN',
+    name: {
+      vi: 'Tổng đài Quốc gia Bảo vệ Trẻ em',
+      en: 'National Child Protection Hotline',
+      ja: '子ども保護全国ホットライン',
+    },
+    phone: '111',
+    hours: ALL_DAY,
+    minor: true,
   },
   { country: 'JP', name: EMERGENCY, phone: '119', hours: ALL_DAY },
   {
@@ -86,6 +95,7 @@ export const HOTLINES_FALLBACK: Hotline[] = [
       ja: '988 Suicide & Crisis Lifeline',
     },
     phone: '988',
+    sms: '988',
     url: 'https://988lifeline.org',
     hours: ALL_DAY,
   },

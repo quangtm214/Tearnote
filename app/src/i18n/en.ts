@@ -377,11 +377,21 @@ const en: Dictionary = {
   },
 
   help: {
-    intro: 'If you or someone else is in danger right now, call emergency services.',
+    intro:
+      "If you're thinking about hurting yourself, or you don't feel safe, you don't have to go through it alone. Call one of the numbers below, or message someone you trust. If you're in danger right now, call emergency services.",
+    disclaimer: 'Tearnote is not an emergency service and does not replace professional care.',
+    callNote: 'The Call button opens your dialer with the number filled in; you place the call from there.',
     call: (phone) => `Call ${phone}`,
     callA11y: (name, phone) => `Call ${name}, number ${phone}`,
+    text: (phone) => `Text ${phone}`,
+    textA11y: (name, phone) => `Text ${name}, number ${phone}`,
+    minorGroup: 'Under 18',
+    offHoursVN: "Outside Ngày Mai's hours, call 115 if you're in danger.",
+    findHelpline: 'Find a helpline in your country (findahelpline.com)',
+    otherCountries: 'Other countries',
     openWebsite: (name) => `Open the ${name} website`,
     footer: "This list is stored on your phone and opens even offline. If a number doesn't go through, try another.",
+    reviewed: (date) => `List last checked on ${date}.`,
   },
   validation: {
     emailInvalid: "That email doesn't look right.",
