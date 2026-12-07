@@ -164,13 +164,15 @@ const vi = {
     signInDetail: 'Chưa đăng nhập. Chỉ cần khi viết lời cho người lạ hoặc sao lưu nhật ký.',
     language: 'Ngôn ngữ',
     sync: 'Sao lưu nhật ký',
-    syncDetail: 'Chép những lần khóc, ảnh và ghi âm lên máy chủ để lấy lại khi đổi máy. Cần đăng nhập.',
+    syncDetail:
+      'Chép những lần khóc, ảnh và ghi âm lên máy chủ, đã mã hoá bằng mật khẩu của bạn, để lấy lại khi đổi máy. Cần tài khoản.',
     syncing: 'Đang sao lưu…',
     syncWaiting: 'Chưa sao lưu được. Sẽ thử lại khi có mạng.',
     syncedAt: (date: string, time: string) => `Đã sao lưu lúc ${time}, ${date}.`,
     syncOnQuestion: 'Bật sao lưu?',
     syncOnDetail:
-      'Những lần khóc trên máy này, cả chữ, ảnh và ghi âm, sẽ được mã hoá bằng mật khẩu của bạn rồi chép lên máy chủ Tearnote — không ai khác đọc được, kể cả Tearnote. Đăng nhập trên máy khác là lấy lại được. Quên mật khẩu thì bản sao lưu không mở lại được. Tắt lúc nào cũng được.',
+      'Những lần khóc trên máy này, cả chữ, ảnh và ghi âm, sẽ được mã hoá bằng mật khẩu của bạn trước khi chép lên máy chủ Tearnote; chỉ ai có mật khẩu mới mở được. Máy chủ vẫn thấy có bao nhiêu bản ghi, kích thước và thời điểm sao lưu. Lần đầu có thể mất khoảng nửa phút để chuẩn bị khoá. Quên mật khẩu thì bản sao lưu không mở lại được. Tắt lúc nào cũng được.',
+    syncOnKeep: 'Không bật',
     syncOn: 'Bật sao lưu',
     syncOffQuestion: 'Tắt sao lưu?',
     syncOffDetail: 'Bản sao trên máy chủ sẽ bị xoá. Những lần khóc trên máy này vẫn còn nguyên.',
@@ -183,6 +185,36 @@ const vi = {
       'Bản sao lưu được khoá bằng một mật khẩu cũ nên không mở được. Đăng nhập trên máy cũ để mở, hoặc tắt rồi bật lại sao lưu để bắt đầu bản mới (bản cũ sẽ bị xoá).',
     syncUnlock: 'Nhập mật khẩu',
     syncBlocked: 'Máy này đang sao lưu cho một tài khoản khác nên không sao lưu cho tài khoản này.',
+    about: 'Về Tearnote',
+    dataDetail: 'Cái gì nằm trong máy, cái gì lên máy chủ, ai đọc được.',
+    policy: 'Chính sách quyền riêng tư',
+    contact: 'Liên hệ',
+  },
+
+  /** "Your data" (privacy.tsx). Must match what the app and server really do: change both together. */
+  privacy: {
+    title: 'Dữ liệu của bạn',
+    intro:
+      'Ghi nhật ký trong Tearnote không cần tài khoản. Dưới đây là những gì nằm trong máy, những gì lên máy chủ, và ai đọc được.',
+    deviceTitle: 'Trong máy bạn',
+    device:
+      'Những lần khóc, ghi chú, ảnh, ghi âm và lời từ người lạ bạn đã nhận. Gỡ app là mất hết, trừ phần đã sao lưu.',
+    serverTitle: 'Lên máy chủ, chỉ khi bạn dùng tới',
+    server: [
+      'Nhận một lời: chuyện bạn đã chọn, ngôn ngữ của app, và một mã ẩn danh cho máy này (tạo lần đầu bạn nhận). Ghi chú, ảnh và ghi âm không được gửi.',
+      'Viết lời: lời bạn viết, ngôn ngữ và chuyện bạn chọn. AI của Anthropic (Mỹ) đọc lời này để kiểm tra và dịch.',
+      'Tài khoản: email, và mật khẩu ở dạng không đọc ngược được.',
+      'Sao lưu (nếu bật): những lần khóc, ảnh và ghi âm, mã hoá bằng mật khẩu của bạn trước khi rời máy. Máy chủ chỉ thấy số bản ghi, kích thước và thời điểm.',
+      'Báo cáo: lời nào bị báo cáo và lý do.',
+    ],
+    whoTitle: 'Ai đọc được',
+    who: 'Người lạ đọc lời bạn viết nhưng không biết bạn là ai. Người vận hành Tearnote đọc được lời đã viết và lời bị báo cáo để kiểm duyệt. Bản sao lưu được mã hoá bằng mật khẩu của bạn; mật khẩu càng dài càng khó dò.',
+    deleteTitle: 'Xoá',
+    delete:
+      'Xoá một lần khóc thì bản sao lưu của nó cũng bị xoá. Tắt sao lưu thì cả bản sao lưu trên máy chủ bị xoá; nhật ký trong máy vẫn giữ. Đăng xuất không xoá gì trên máy chủ. Email và lời bạn đã viết, kể cả lời đã thu hồi hoặc không được gửi đi, vẫn nằm trên máy chủ.',
+    notCare:
+      'Tearnote là chỗ để ghi lại và nhận lời động viên. Tearnote không phải dịch vụ khẩn cấp và không thay thế chăm sóc của chuyên gia.',
+    readPolicy: 'Đọc chính sách quyền riêng tư đầy đủ',
   },
 
   /** Single Entry screen (comfort/[entryId].tsx). */
