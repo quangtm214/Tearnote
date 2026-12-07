@@ -1,5 +1,14 @@
 import { MAX_COMFORT_TAGS } from './tags';
-import { check, comfortDraft, comfortRows, fabPosition, loginForm, myComfortRows, registerForm } from './validation';
+import {
+  check,
+  comfortDraft,
+  comfortRows,
+  fabPosition,
+  loginForm,
+  myComfortRows,
+  newPasswordForm,
+  registerForm,
+} from './validation';
 
 // db.ts opens SQLite on import (through i18n), which Jest does not have.
 jest.mock('./db', () => ({ getSetting: () => null, setSetting: () => {} }));
@@ -29,15 +38,27 @@ describe('form đăng nhập', () => {
 });
 
 describe('form tạo tài khoản', () => {
-  it('mật khẩu dưới 6 ký tự báo passwordTooShort', () => {
-    expect(check(registerForm, { ...ok, password: '12345' })).toEqual({
+  const created = { email: 'a@b.com', password: '1234567890', adult: true };
+
+  it('mật khẩu 9 ký tự báo passwordTooShort', () => {
+    expect(check(registerForm, { ...created, password: '123456789' })).toEqual({
       field: 'password',
       code: 'passwordTooShort',
     });
   });
 
-  it('đủ 6 ký tự thì qua', () => {
-    expect('data' in check(registerForm, ok)).toBe(true);
+  it('đủ 10 ký tự và đã tick thì qua', () => {
+    expect('data' in check(registerForm, created)).toBe(true);
+  });
+
+  it('chưa tick 16+ báo adultRequired', () => {
+    expect(check(registerForm, { ...created, adult: false })).toEqual({ field: 'adult', code: 'adultRequired' });
+  });
+});
+
+describe('form mật khẩu mới', () => {
+  it('9 ký tự báo passwordTooShort', () => {
+    expect(check(newPasswordForm, { password: '123456789' })).toEqual({ field: 'password', code: 'passwordTooShort' });
   });
 });
 
@@ -114,8 +135,8 @@ describe('mỗi ô có lỗi riêng (useFormCheck đánh dấu mọi chỗ thi�
     expect(fields(comfortDraft.safeParse({ body: '', tags: [], sourceLang: 'vi' }))).toEqual(new Set(['body', 'tags']));
   });
 
-  it('đăng ký: email sai + mật khẩu ngắn: lỗi ở cả email lẫn password', () => {
-    const r = registerForm.safeParse({ email: 'abc', password: '123' });
-    expect(fields(r)).toEqual(new Set(['email', 'password']));
+  it('đăng ký: email sai + mật khẩu ngắn + chưa tick: lỗi ở cả ba ô', () => {
+    const r = registerForm.safeParse({ email: 'abc', password: '123', adult: false });
+    expect(fields(r)).toEqual(new Set(['email', 'password', 'adult']));
   });
 });

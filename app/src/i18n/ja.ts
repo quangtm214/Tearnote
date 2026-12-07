@@ -31,7 +31,7 @@ const ja: Dictionary = {
     email: 'メールアドレス',
     emailPlaceholder: 'you@example.com',
     password: 'パスワード',
-    passwordHint: '6文字以上。',
+    passwordHint: '10文字以上。',
     showPassword: 'パスワードを表示',
     hidePassword: 'パスワードを隠す',
     leave: '戻る',
@@ -310,6 +310,8 @@ const ja: Dictionary = {
     resent: 'もう一度送りました。',
     otherEmail: '別のメールアドレスを使う',
     verified: '確認したのでログインする',
+    adult: '16歳以上で、プライバシーポリシーを読みました。',
+    readPolicy: 'プライバシーポリシーを読む',
   },
 
   reset: {
@@ -344,12 +346,13 @@ const ja: Dictionary = {
   validation: {
     emailInvalid: 'メールアドレスの形式が正しくありません。',
     passwordRequired: 'パスワードを入力してください。',
-    passwordTooShort: 'パスワードは6文字以上にしてください。',
+    passwordTooShort: 'パスワードは10文字以上にしてください。',
     bodyTooShort: 'ことばが短すぎます。',
     bodyTooLong: 'ことばが長すぎます。',
     tagsNone: '上から1つ以上選んでください。',
     tagsTooMany: '選べるのは2つまでです。',
     langInvalid: '書いた言語を選んでください。',
+    adultRequired: '16歳以上であること、ポリシーを読んだことを確認してください。',
   },
 };
 

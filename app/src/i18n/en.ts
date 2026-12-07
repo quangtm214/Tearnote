@@ -42,7 +42,7 @@ const en: Dictionary = {
     email: 'Email',
     emailPlaceholder: 'you@example.com',
     password: 'Password',
-    passwordHint: 'At least 6 characters.',
+    passwordHint: 'At least 10 characters.',
     showPassword: 'Show password',
     hidePassword: 'Hide password',
     leave: 'Leave',
@@ -324,6 +324,8 @@ const en: Dictionary = {
     resent: 'Sent again.',
     otherEmail: 'Use another email',
     verified: "I've verified, sign in",
+    adult: "I'm 16 or older and have read the Privacy Policy.",
+    readPolicy: 'Read the Privacy Policy',
   },
 
   reset: {
@@ -358,12 +360,13 @@ const en: Dictionary = {
   validation: {
     emailInvalid: "That email doesn't look right.",
     passwordRequired: 'Enter your password.',
-    passwordTooShort: 'Your password needs at least 6 characters.',
+    passwordTooShort: 'Your password needs at least 10 characters.',
     bodyTooShort: 'Your words are too short.',
     bodyTooLong: 'Your words are over the limit.',
     tagsNone: 'Pick at least one situation above.',
     tagsTooMany: 'You can pick up to 2 situations.',
     langInvalid: 'Pick the language you wrote in.',
+    adultRequired: "Please confirm you're 16 or older and have read the policy.",
   },
 };
 

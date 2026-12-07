@@ -32,7 +32,7 @@ const vi = {
     email: 'Email',
     emailPlaceholder: 'ban@vidu.com',
     password: 'Mật khẩu',
-    passwordHint: 'Ít nhất 6 ký tự.',
+    passwordHint: 'Ít nhất 10 ký tự.',
     showPassword: 'Hiện mật khẩu',
     hidePassword: 'Ẩn mật khẩu',
     leave: 'Thoát',
@@ -322,6 +322,8 @@ const vi = {
     resent: 'Đã gửi lại thư.',
     otherEmail: 'Dùng email khác',
     verified: 'Tôi đã xác minh, đăng nhập',
+    adult: 'Tôi từ 16 tuổi trở lên và đã đọc Chính sách quyền riêng tư.',
+    readPolicy: 'Đọc Chính sách quyền riêng tư',
   },
 
   /** "Set a new password" (reset-password.tsx), opened from the link in the reset email. */
@@ -358,12 +360,13 @@ const vi = {
   validation: {
     emailInvalid: 'Email chưa đúng dạng.',
     passwordRequired: 'Nhập mật khẩu.',
-    passwordTooShort: 'Mật khẩu cần ít nhất 6 ký tự.',
+    passwordTooShort: 'Mật khẩu cần ít nhất 10 ký tự.',
     bodyTooShort: 'Lời còn ngắn quá.',
     bodyTooLong: 'Lời dài quá giới hạn.',
     tagsNone: 'Chọn ít nhất một chuyện ở trên.',
     tagsTooMany: 'Chỉ chọn được tối đa 2 chuyện.',
     langInvalid: 'Chọn ngôn ngữ bạn viết.',
+    adultRequired: 'Cần xác nhận bạn từ 16 tuổi và đã đọc chính sách.',
   },
 };
 
