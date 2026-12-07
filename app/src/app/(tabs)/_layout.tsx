@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router/js-tabs';
-import { StyleSheet, Text, View } from 'react-native';
+import { PixelRatio, StyleSheet, Text, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { album, radius, space, text, touch } from '@/theme';
@@ -48,7 +48,15 @@ export default function TabLayout() {
                 <View key={String(selected)} style={[s.indicator, selected && s.indicatorSelected]}>
                   <MaterialCommunityIcons name={selected ? tab.iconSelected : tab.icon} size={24} color={color} />
                 </View>
-                <Text style={[s.label, { color }]} maxFontSizeMultiplier={1.5}>
+                {/* One line that shrinks: a quarter column is ~100dp, so long ja/en labels wrap even at the 1.5 cap and
+                    break mid-word. The floor is 14dp (DESIGN.md › Typography), so no shrink at font scale 1. */}
+                <Text
+                  style={[s.label, { color }]}
+                  maxFontSizeMultiplier={1.5}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={1 / Math.max(1, Math.min(PixelRatio.getFontScale(), 1.5))}
+                >
                   {t.tab[tab.name]}
                 </Text>
               </FocusPressable>
@@ -77,6 +85,7 @@ const s = StyleSheet.create({
     justifyContent: 'flex-start',
     gap: space.xs,
     paddingVertical: space.xs,
+    paddingHorizontal: space.xs,
   },
   indicator: { width: 56, height: 32, borderRadius: radius.touch, alignItems: 'center', justifyContent: 'center' },
   indicatorSelected: { backgroundColor: album.hairline },
