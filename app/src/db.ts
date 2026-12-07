@@ -440,6 +440,11 @@ export function markThanked(entryId: string, comfortId: string): void {
   db.runSync(`update received_comforts set thanked = 1 where entry_id = ? and comfort_id = ?`, entryId, comfortId);
 }
 
+/** After a report: the Entry has no Comfort again, so its request button comes back (docs/db.md › received_comforts). */
+export function removeReceivedComfort(entryId: string, comfortId: string): void {
+  db.runSync(`delete from received_comforts where entry_id = ? and comfort_id = ?`, entryId, comfortId);
+}
+
 /**
  * User settings as key–value pairs. Device only, never synced.
  * Defaults live at the call site, not here.

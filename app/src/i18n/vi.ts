@@ -240,6 +240,22 @@ const vi = {
     removeDetail: (hasComfort: boolean) =>
       `Chữ, ảnh và ghi âm sẽ bị xoá, không lấy lại được.${hasComfort ? ' Lời từ người lạ kẹp ở đây cũng mất theo.' : ''}`,
     removed: 'Đã xoá.',
+    requestNote:
+      'Bấm nhận thì chuyện bạn đã chọn được gửi lên máy chủ để tìm lời hợp; ghi chú, ảnh và ghi âm thì không.',
+    report: 'Báo cáo lời này',
+    reportTitle: 'Lời này có vấn đề gì?',
+    reportNote: 'Người viết không biết ai đã báo cáo. Lời này sẽ biến khỏi máy bạn.',
+    reportReasons: {
+      worse: 'Đọc xong thấy tệ hơn',
+      harmful: 'Làm tổn thương, xúc phạm, hoặc nhắc tới chuyện tự hại',
+      mismatch: 'Không hợp với chuyện của mình',
+      personal: 'Có tên, số điện thoại hay thông tin cá nhân',
+      other: 'Lý do khác',
+    },
+    reportCancel: 'Thôi, không báo cáo',
+    reportedBlocked: 'Đã báo cáo. Bạn sẽ không nhận lời nào của người viết này nữa.',
+    reportedHidden: 'Đã ẩn lời này.',
+    reportNotSent: 'Đã ẩn lời này, nhưng chưa gửi được báo cáo. Kiểm tra mạng.',
   },
 
   write: {
