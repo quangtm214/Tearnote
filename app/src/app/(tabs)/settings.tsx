@@ -1,10 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { setComfortReceivingEnabled, isComfortReceivingEnabled } from '@/db';
 import { setLanguage, LANGS, currentLang, t, NATIVE_NAMES } from '@/i18n';
+import { CONTACT_EMAIL, PRIVACY_URL } from '@/legal';
 import { supabase } from '@/supabase';
 import {
   disableSync,
@@ -70,12 +71,11 @@ export default function SettingsScreen() {
   // Both directions ask first: on uploads private writing (explicit consent, ADR 0004), off deletes the copy.
   function toggleSync() {
     if (switching) return;
-    // Not the default "Keep" (common.keep): it reads as "keep the backup" even when turning it on.
-    const keepLabel = t.settings.syncCancel;
+    // Not the default "Keep" (common.keep): next to "turn on" it reads as "keep the backup".
     setDialog(
       syncOn
-        ? { question: t.settings.syncOffQuestion, detail: t.settings.syncOffDetail, confirmLabel: t.settings.syncOff, keepLabel, onConfirm: () => void switchSync(false) }
-        : { question: t.settings.syncOnQuestion, detail: t.settings.syncOnDetail, confirmLabel: t.settings.syncOn, keepLabel, onConfirm: () => void switchSync(true) },
+        ? { question: t.settings.syncOffQuestion, detail: t.settings.syncOffDetail, confirmLabel: t.settings.syncOff, keepLabel: t.settings.syncCancel, onConfirm: () => void switchSync(false) }
+        : { question: t.settings.syncOnQuestion, detail: t.settings.syncOnDetail, confirmLabel: t.settings.syncOn, keepLabel: t.settings.syncOnKeep, onConfirm: () => void switchSync(true) },
     );
   }
 
@@ -162,6 +162,30 @@ export default function SettingsScreen() {
             <Pill key={l} label={NATIVE_NAMES[l]} single selected={l === currentLang()} onPress={() => setLanguage(l)} />
           ))}
         </View>
+
+        <Text style={[pencil.date, s.languageHeading]} accessibilityRole="header">
+          {t.settings.about}
+        </Text>
+        <LinkRow
+          chevron
+          icon="shield-lock-outline"
+          label={t.privacy.title}
+          detail={t.settings.dataDetail}
+          onPress={() => router.push('/privacy')}
+        />
+        <LinkRow
+          icon="file-document-outline"
+          label={t.settings.policy}
+          onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})}
+        />
+        {CONTACT_EMAIL ? (
+          <LinkRow
+            icon="email-outline"
+            label={t.settings.contact}
+            detail={CONTACT_EMAIL}
+            onPress={() => Linking.openURL('mailto:' + CONTACT_EMAIL).catch(() => {})}
+          />
+        ) : null}
       </ScrollView>
       <ScreenFooter />
       <ConfirmDialog request={dialog} onClose={() => setDialog(null)} />

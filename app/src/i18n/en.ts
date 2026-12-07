@@ -171,13 +171,15 @@ const en: Dictionary = {
     signInDetail: 'Not signed in. Only needed to write words for strangers or back up your journal.',
     language: 'Language',
     sync: 'Back up journal',
-    syncDetail: 'Copies your cries, photos and voice notes to the server so you get them back on a new phone. Needs sign-in.',
+    syncDetail:
+      'Copies your cries, photos and voice notes to the server, encrypted with your password, so you get them back on a new phone. Needs an account.',
     syncing: 'Backing up…',
     syncWaiting: "Not backed up yet. It will try again when you're online.",
     syncedAt: (date: string, time: string) => `Backed up at ${time}, ${date}.`,
     syncOnQuestion: 'Turn on backup?',
     syncOnDetail:
-      "The cries on this phone, with their words, photos and voice notes, will be encrypted with your password and copied to Tearnote's server — no one else can read them, not even Tearnote. Sign in on another phone to get them back. If you forget your password, the backup can't be opened again. You can turn it off anytime.",
+      "The cries on this phone, with their words, photos and voice notes, will be encrypted with your password before they are copied to Tearnote's server; only someone with the password can open them. The server can still see how many there are, their size and when they were backed up. The first time can take about half a minute to prepare the key. If you forget your password, the backup can't be opened again. You can turn it off anytime.",
+    syncOnKeep: 'Not now',
     syncOn: 'Turn on backup',
     syncOffQuestion: 'Turn off backup?',
     syncOffDetail: 'The copy on the server will be deleted. The cries on this phone stay as they are.',
@@ -190,6 +192,35 @@ const en: Dictionary = {
       "The backup is locked with an older password, so it can't be opened. Sign in on your old phone to open it, or turn backup off and on to start a new one (the old one will be deleted).",
     syncUnlock: 'Enter password',
     syncBlocked: 'This phone backs up to another account, so it is not backing up to this one.',
+    about: 'About Tearnote',
+    dataDetail: 'What stays on your phone, what goes to the server, who can read it.',
+    policy: 'Privacy policy',
+    contact: 'Contact',
+  },
+
+  privacy: {
+    title: 'Your data',
+    intro:
+      "You don't need an account to keep a journal in Tearnote. Here is what stays on your phone, what goes to the server, and who can read it.",
+    deviceTitle: 'On your phone',
+    device:
+      'Your cries, notes, photos, voice notes and the words from strangers you received. Deleting the app deletes them, except what you backed up.',
+    serverTitle: 'Sent to the server only when you use it',
+    server: [
+      'Receiving words: the topics you picked, the app language, and an anonymous ID for this phone (created the first time you receive). Notes, photos and voice notes are not sent.',
+      "Writing words: what you wrote, its language and topics. Anthropic's AI (US) reads it to check and translate it.",
+      "Account: your email, and your password in a form that can't be read back.",
+      'Backup (if on): your cries, photos and voice notes, encrypted with your password before they leave the phone. The server only sees how many there are, their size and when.',
+      'Reports: which words were reported and why.',
+    ],
+    whoTitle: 'Who can read it',
+    who: 'Strangers read the words you write but never learn who you are. The people running Tearnote can read written and reported words to moderate them. Your backup is encrypted with your password; a longer password is harder to guess.',
+    deleteTitle: 'Deleting',
+    delete:
+      'Deleting a cry deletes its backup too. Turning off backup deletes the whole backup from the server; the journal on this phone stays. Signing out deletes nothing from the server. Your email and the words you wrote, including words you withdrew or that were not sent, stay on the server.',
+    notCare:
+      'Tearnote is a place to write things down and receive kind words. It is not an emergency service and does not replace professional care.',
+    readPolicy: 'Read the full privacy policy',
   },
 
   entry: {
