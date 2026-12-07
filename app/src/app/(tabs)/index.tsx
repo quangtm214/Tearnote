@@ -80,7 +80,9 @@ export default function Timeline() {
         {groups.length === 0 ? (
           <View style={s.emptyFrame}>
             <PhotoCorners />
-            <Text style={[pencil.note, s.emptyText]}>{t.timeline.empty}</Text>
+            <Text style={[pencil.note, s.emptyText]}>{t.timeline.introWrite}</Text>
+            <Text style={[pencil.note, s.emptyText]}>{t.timeline.introStrangers}</Text>
+            <Text style={[pencil.note, s.emptyText]}>{t.timeline.introHelp(t.common.help)}</Text>
           </View>
         ) : (
           groups.map((group, i) => {
@@ -146,9 +148,10 @@ const s = StyleSheet.create({
     minHeight: 160,
     justifyContent: 'center',
     padding: space.lg,
+    gap: space.sm,
     marginBottom: space.xl,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: album.hairline,
   },
-  emptyText: { color: album.pencil, textAlign: 'center' },
+  emptyText: { color: album.pencil },
 });

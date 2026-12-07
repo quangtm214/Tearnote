@@ -353,6 +353,19 @@ export default function NewEntryScreen() {
               {intensity} / 5
             </Text>
           </View>
+          {/* pencil, not lamp: the floating help button is already this screen's one lamp. */}
+          {intensity === 5 ? (
+            <>
+              <Text style={[pencil.note, styles.caption]}>{t.newEntry.heavyNote}</Text>
+              <LinkRow
+                icon="lifebuoy"
+                label={t.common.needHelp}
+                detail={t.common.needHelpHint}
+                chevron
+                onPress={() => router.push('/help')}
+              />
+            </>
+          ) : null}
 
           <Text style={[pencil.date, styles.label]} accessibilityRole="header">
             {t.newEntry.whyLabel}

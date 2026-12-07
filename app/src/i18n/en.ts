@@ -89,7 +89,10 @@ const en: Dictionary = {
 
   timeline: {
     title: 'Times I cried',
-    empty: "Nothing here yet. Write when you feel like it — or don't.",
+    introWrite: 'Write down the times you cry, whenever you need to. Your journal stays on your phone; no account needed.',
+    introStrangers:
+      'When you want, open a saved cry to receive anonymous words from a stranger who went through something similar.',
+    introHelp: (help) => `If you don't feel safe, tap “${help}” for numbers you can call right away, even offline.`,
     newEntry: 'Write it down',
   },
 
@@ -122,10 +125,11 @@ const en: Dictionary = {
     whyLabel: 'What was it about?',
     maxTags: (n) => `Up to ${n}. Choosing none is fine too.`,
     notesLabel: 'Anything else to write?',
-    notesPlaceholder: 'Write anything. Only you can read it.',
+    heavyNote: "If you don't feel safe right now, you don't have to face it alone.",
+    notesPlaceholder: 'Write anything.',
     attachLabel: 'Add a photo or voice note?',
     attachLimit: (photos, minutes) =>
-      `Up to ${photos} photos and one ${minutes}-minute voice note. They stay on this phone.`,
+      `Up to ${photos} photos and one ${minutes}-minute voice note.`,
     removePhotoQuestion: 'Remove this photo?',
     photoN: (index) => `Photo ${index}`,
     removePhotoHint: 'Tap to remove this photo',
@@ -149,15 +153,14 @@ const en: Dictionary = {
     title: 'Calendar',
     // "Jan"… does not fit a 22-wide cell on narrow phones; single letters are the usual year-grid labels.
     monthLabel: (month) => 'JFMAMJJASOND'[month - 1],
-    monthSummary: (month, days, max) =>
-      `${MONTHS[month - 1]}: cried on ${count(days, 'day', 'days')}. Heaviest day, combined intensity ${max}.`,
+    monthSummary: (month, days) => `${MONTHS[month - 1]}: cried on ${count(days, 'day', 'days')}.`,
     monthEmpty: (month) => `${MONTHS[month - 1]}: no days with crying.`,
     levelRange: (from, to) => (to === undefined ? `${from} or more` : `${from} to ${to}`),
-    legendA11y: (levels) => `The color deepens with the day's total intensity: ${levels.join(', ')}`,
+    legendA11y: (levels) => `Darker means more crying that day:${levels.join(', ')}`,
     prevYear: 'Previous year',
     emptyYear: (year: number) => `No cries logged in ${year}.`,
     nextYear: 'Next year',
-    legendTitle: 'Total intensity for the day',
+    legendTitle: 'Darker means more crying that day',
   },
 
   settings: {

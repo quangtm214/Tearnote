@@ -97,7 +97,7 @@ export default function CalendarScreen() {
                 accessible
                 accessibilityLabel={
                   cryDays.length
-                    ? t.calendar.monthSummary(monthIndex + 1, cryDays.length, Math.max(...cryDays))
+                    ? t.calendar.monthSummary(monthIndex + 1, cryDays.length)
                     : t.calendar.monthEmpty(monthIndex + 1)
                 }
               >
