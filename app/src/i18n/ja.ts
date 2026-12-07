@@ -230,6 +230,22 @@ const ja: Dictionary = {
     removeDetail: (hasComfort: boolean) =>
       `文章、写真、録音が削除されます。元に戻せません。${hasComfort ? 'はさまれていた見知らぬ人からのことばも消えます。' : ''}`,
     removed: '削除しました。',
+    requestNote:
+      '押すと、選んだできごとの種類をサーバーに送って、合うことばを探します。メモ・写真・録音は送られません。',
+    report: 'このことばを報告する',
+    reportTitle: 'このことばの何が問題ですか？',
+    reportNote: '誰が報告したかは、書いた人にはわかりません。このことばは端末から消えます。',
+    reportReasons: {
+      worse: '読んで、つらくなった',
+      harmful: '傷つける・侮辱する内容、または自傷に触れている',
+      mismatch: '自分のことと合っていない',
+      personal: '名前や電話番号など、個人の情報が入っている',
+      other: 'その他',
+    },
+    reportCancel: 'やめる',
+    reportedBlocked: '報告しました。この人のことばは、もう届きません。',
+    reportedHidden: 'このことばを非表示にしました。',
+    reportNotSent: 'このことばは非表示にしましたが、報告は送れませんでした。通信を確認してください。',
   },
 
   write: {

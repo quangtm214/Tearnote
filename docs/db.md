@@ -375,6 +375,10 @@ nên máy đổi danh tính (đăng xuất rồi thành anonymous mới, đăng 
 đã kẹp ở lần khóc khác. Khoá chính cũ làm `insert or ignore` nuốt mất lời đó — server đã trừ lượt mà màn hình trống.
 Máy có bảng khoá chính cũ được chép sang khoá chính mới khi mở app (`app/src/db.ts`).
 
+Người nhận báo cáo một lời ([`report_comfort`](#report_comfortcomfort_id-reason)) thì dòng của lời đó ở lần khóc đang xem bị xoá
+ngay (`removeReceivedComfort`), **trước** khi gửi báo cáo — mất mạng thì lời vẫn biến mất, báo cáo thì mất (chưa có hàng đợi gửi lại).
+Lần khóc không còn lời nào nên nút "Nhận một lời" hiện lại; lượt 3 / 24h đã dùng không được hoàn.
+
 ---
 
 ## Batch đêm

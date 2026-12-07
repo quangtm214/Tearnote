@@ -1,7 +1,7 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { AccessibilityInfo, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   deleteEntry,
@@ -10,6 +10,7 @@ import {
   listReceivedComforts,
   markThanked,
   isComfortReceivingEnabled,
+  removeReceivedComfort,
   saveReceivedComfort,
   type Attachment,
   type Entry,
@@ -19,8 +20,10 @@ import { currentLang, t } from '@/i18n';
 import { ensureSession, supabase, withTimeout } from '@/supabase';
 import { requestSync } from '@/sync';
 import { isJoyOnly } from '@/tags';
-import { album, pencil, space, text } from '@/theme';
+import { album, pencil, radius, space, text, touch } from '@/theme';
 import {
+  FocusPressable,
+  shadow,
   ScreenFooter,
   FAB_CLEARANCE,
   fabScrollProps,
@@ -40,9 +43,13 @@ import {
 } from '@/ui';
 import { comfortRows } from '@/validation';
 
+// Must match the CHECK and report_comfort() in supabase/migrations/0007_comfort_reports.sql.
+const REASONS = ['worse', 'harmful', 'mismatch', 'personal', 'other'] as const;
+
 /** One Entry: the full Reflection (Timeline cuts at 6 lines), then its Comforts or a request button. */
 export default function EntryComfortScreen() {
   const { entryId } = useLocalSearchParams<{ entryId: string }>();
+  const insets = useSafeAreaInsets();
   const [entry, setEntry] = useState<Entry | null>(null);
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const [comforts, setComforts] = useState<ReceivedComfort[]>([]);
@@ -51,6 +58,8 @@ export default function EntryComfortScreen() {
   // `error`: the request failed (alert + icon). An empty pool or a used-up quota is information, not an error.
   const [notice, setNotice] = useState<{ message: string; error: boolean } | null>(null);
   const [dialog, setDialog] = useState<ConfirmRequest | null>(null);
+  // comfortId whose reason sheet is open.
+  const [reporting, setReporting] = useState<string | null>(null);
 
   const reload = useCallback(() => {
     if (!entryId) return;
@@ -123,6 +132,23 @@ export default function EntryComfortScreen() {
     await supabase.from('deliveries').update({ thanked: true }).eq('comfort_id', comfortId);
   }
 
+  // Hide first, send after, so the words leave the screen even offline.
+  // ponytail: no retry queue, a report sent offline is lost; add one if admins see reports missing.
+  async function report(comfortId: string, reason: (typeof REASONS)[number]) {
+    setReporting(null);
+    removeReceivedComfort(entryId, comfortId);
+    reload();
+    try {
+      await ensureSession();
+      const { data, error } = await supabase.rpc('report_comfort', { p_comfort_id: comfortId, p_reason: reason });
+      if (error) throw error;
+      // false: delivered to an older identity of this phone, so nothing was reported or blocked.
+      showSnackbar(data === true && reason !== 'mismatch' ? t.entry.reportedBlocked : t.entry.reportedHidden, 'deleted');
+    } catch {
+      showSnackbar(t.entry.reportNotSent, 'offline');
+    }
+  }
+
   const recording = attachments.find((att) => att.kind === 'audio');
 
   // Hard delete, no trash, no undo: the detail line says exactly what is lost.
@@ -179,16 +205,20 @@ export default function EntryComfortScreen() {
             <Text style={s.explanation}>{t.entry.noneYet}</Text>
           ) : (
             comforts.map((comfort) => (
-              // Same `album.clip` tone as the small clip on the Timeline card.
-              <ComfortCard key={comfort.comfortId}>
-                <Text style={s.body}>{comfort.body}</Text>
-                {comfort.translated ? <Text style={[pencil.note, s.muted]}>{t.common.autoTranslated}</Text> : null}
-                {comfort.thanked ? (
-                  <Text style={[pencil.note, s.muted]}>{t.common.thanked}</Text>
-                ) : (
-                  <SecondaryButton label={t.entry.thank} onPress={() => void thank(comfort.comfortId)} />
-                )}
-              </ComfortCard>
+              <View key={comfort.comfortId}>
+                {/* Same `album.clip` tone as the small clip on the Timeline card. */}
+                <ComfortCard>
+                  <Text style={s.body}>{comfort.body}</Text>
+                  {comfort.translated ? <Text style={[pencil.note, s.muted]}>{t.common.autoTranslated}</Text> : null}
+                  {comfort.thanked ? (
+                    <Text style={[pencil.note, s.muted]}>{t.common.thanked}</Text>
+                  ) : (
+                    <SecondaryButton label={t.entry.thank} onPress={() => void thank(comfort.comfortId)} />
+                  )}
+                </ComfortCard>
+                {/* Outside the card so it does not compete with "Cảm ơn". */}
+                <LinkRow icon="flag-outline" label={t.entry.report} onPress={() => setReporting(comfort.comfortId)} />
+              </View>
             ))
           )}
 
@@ -204,6 +234,8 @@ export default function EntryComfortScreen() {
           {comforts.length === 0 && receivingOn ? (
             <View style={s.requestButton}>
               <PrimaryButton label={t.entry.request} onPress={requestComfort} busy={requesting} busyLabel={t.entry.searching} />
+              <Text style={[pencil.note, s.muted, s.requestNote]}>{t.entry.requestNote}</Text>
+              <LinkRow chevron label={t.privacy.title} onPress={() => router.push('/privacy')} />
             </View>
           ) : null}
 
@@ -220,6 +252,48 @@ export default function EntryComfortScreen() {
         <ScreenFooter />
       </View>
       <ConfirmDialog request={dialog} onClose={() => setDialog(null)} />
+      {/* Same paper as TagSheet (DESIGN.md › "Chọn chuyện"); one tap on a reason sends at once. */}
+      <Modal
+        visible={!!reporting}
+        transparent
+        animationType="fade"
+        statusBarTranslucent
+        navigationBarTranslucent
+        onRequestClose={() => setReporting(null)}
+      >
+        <View style={s.backdrop}>
+          {/* Sibling, not a wrapper, for the same reason as in ConfirmDialog. */}
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setReporting(null)} accessible={false} focusable={false} />
+          <View style={[s.sheet, { paddingBottom: space.md + insets.bottom }]} accessibilityViewIsModal>
+            <ScrollView style={s.sheetScroll}>
+              <Text style={[pencil.date, s.sheetTitle]} accessibilityRole="header">
+                {t.entry.reportTitle}
+              </Text>
+              <Text style={[pencil.note, s.muted]}>{t.entry.reportNote}</Text>
+              {REASONS.map((reason) => (
+                <FocusPressable
+                  key={reason}
+                  onPress={() => reporting && void report(reporting, reason)}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [s.reason, pressed && s.dim]}
+                >
+                  <Text style={s.body}>{t.entry.reportReasons[reason]}</Text>
+                </FocusPressable>
+              ))}
+            </ScrollView>
+            {/* The safe button of ConfirmDialog: a clip primary would vanish on the clip sheet. */}
+            <FocusPressable
+              onPress={() => setReporting(null)}
+              accessibilityRole="button"
+              style={({ pressed }) => [s.cancel, pressed && s.dim]}
+            >
+              <Text style={s.cancelText} maxFontSizeMultiplier={2}>
+                {t.entry.reportCancel}
+              </Text>
+            </FocusPressable>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -253,5 +327,30 @@ const s = StyleSheet.create({
   muted: { color: album.pencil },
   notice: { marginTop: space.md },
   requestButton: { marginTop: space.lg },
+  requestNote: { marginTop: space.md },
   removeRow: { marginTop: space.lg, marginBottom: space.xl },
+  dim: { opacity: 0.6 },
+  backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: album.scrim },
+  sheet: {
+    ...shadow,
+    elevation: 6,
+    maxHeight: '80%',
+    backgroundColor: album.clip,
+    borderTopLeftRadius: radius.paper,
+    borderTopRightRadius: radius.paper,
+    paddingTop: space.lg,
+    paddingHorizontal: space.screen,
+  },
+  sheetScroll: { flexGrow: 0, marginBottom: space.md },
+  sheetTitle: { color: album.ink, marginBottom: space.xs },
+  reason: { minHeight: touch.min, justifyContent: 'center', paddingVertical: space.sm },
+  cancel: {
+    minHeight: touch.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: space.lg,
+    borderRadius: radius.touch,
+    backgroundColor: album.ink,
+  },
+  cancelText: { ...text.button, color: album.page, textAlign: 'center' },
 });

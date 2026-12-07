@@ -245,6 +245,22 @@ const en: Dictionary = {
     removeDetail: (hasComfort: boolean) =>
       `Its words, photos and voice note will be deleted. This can't be undone.${hasComfort ? ' The words from a stranger tucked in here will go too.' : ''}`,
     removed: 'Deleted.',
+    requestNote:
+      'Tapping sends the topics you picked to the server to find fitting words; your notes, photos and voice notes are not sent.',
+    report: 'Report these words',
+    reportTitle: "What's wrong with these words?",
+    reportNote: "The writer won't know who reported it. These words will disappear from your phone.",
+    reportReasons: {
+      worse: 'It made me feel worse',
+      harmful: 'Hurtful, insulting, or mentions self-harm',
+      mismatch: "Doesn't fit what I went through",
+      personal: 'Has a name, phone number or other personal details',
+      other: 'Something else',
+    },
+    reportCancel: 'Cancel',
+    reportedBlocked: "Reported. You won't receive words from this writer again.",
+    reportedHidden: 'These words are hidden.',
+    reportNotSent: "These words are hidden, but the report couldn't be sent. Check your connection.",
   },
 
   write: {
