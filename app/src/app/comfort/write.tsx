@@ -263,7 +263,7 @@ export default function WriteComfortScreen() {
 
           <LinkRow icon="arrow-left" label={t.common.back} onPress={leave} />
         </FormScrollView>
-        <ScreenFooter>
+        <ScreenFooter lane>
           <PrimaryButton label={t.write.send} onPress={send} busy={sending} busyLabel={t.write.sending} />
         </ScreenFooter>
       </KeyboardAvoidingView>

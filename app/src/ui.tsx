@@ -584,8 +584,9 @@ export function PrimaryButton({
  * With no children there is no footer bar. Either way it anchors the help FAB above it: ADR 0005 requires
  * the help entry on every screen except the hotline screen itself.
  */
-export function ScreenFooter({ children }: { children?: ReactNode }) {
+export function ScreenFooter({ children, lane }: { children?: ReactNode; lane?: boolean }) {
   const footer = useRef<HostInstance>(null);
+  const bar = useRef<HostInstance>(null);
   const layer = useRef<HostInstance>(null);
   const insets = useSafeAreaInsets();
   const inTabs = useSegments()[0] === '(tabs)';
@@ -593,7 +594,7 @@ export function ScreenFooter({ children }: { children?: ReactNode }) {
   // Measured on screen, not from onLayout: an absolute child is placed inside the parent's padding
   // (the SafeAreaView top inset), while onLayout y counts from outside it.
   const measure = () =>
-    footer.current?.measure((_x, _y, _w, _h, _px, footerY) =>
+    (lane ? bar : footer).current?.measure((_x, _y, _w, _h, _px, footerY) =>
       layer.current?.measure((_x2, _y2, _w2, height, _px2, layerY) =>
         setAnchor({
           minLift: layerY + height - footerY + space.md,
@@ -604,7 +605,18 @@ export function ScreenFooter({ children }: { children?: ReactNode }) {
   return (
     <>
       <View ref={footer} style={children ? s.footer : null} onLayout={measure}>
-        {children}
+        {/* lane: a form with controls down to its last line (tag chips) gets the FAB its own strip inside the
+            footer, so it rests there instead of over the form. */}
+        {lane ? (
+          <>
+            <View style={s.fabLane} />
+            <View ref={bar} style={s.footerBar}>
+              {children}
+            </View>
+          </>
+        ) : (
+          children
+        )}
       </View>
       <View ref={layer} style={StyleSheet.absoluteFill} pointerEvents="box-none" onLayout={measure}>
         {anchor ? <HelpFab {...anchor} extra={inTabs ? 0 : tabBarHeight} /> : null}
@@ -1435,6 +1447,8 @@ const s = StyleSheet.create({
     borderRadius: radius.touch,
   },
   helpPressed: { backgroundColor: album.lamp },
+  fabLane: { height: touch.min + space.sm },
+  footerBar: { gap: space.sm },
   fabSlot: { position: 'absolute' },
   // Solid page fill: content scrolling under the label must not show through.
   fab: {
