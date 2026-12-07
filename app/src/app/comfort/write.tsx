@@ -191,7 +191,14 @@ export default function WriteComfortScreen() {
             {t.write.title}
           </Text>
           <Text style={s.explanation}>{t.write.intro}</Text>
-          <Text style={s.caption}>{t.write.guidance}</Text>
+          <Text style={[pencil.date, s.label]} accessibilityRole="header">
+            {t.write.writingRulesTitle}
+          </Text>
+          {t.write.writingRules.map((rule) => (
+            <Text key={rule} style={s.caption}>
+              – {rule}
+            </Text>
+          ))}
 
           <View style={s.field} onLayout={(e) => (fieldY.current.body = e.nativeEvent.layout.y)}>
             <TextField
