@@ -162,7 +162,7 @@ Admin cập nhật; app vẫn đóng gói sẵn bản dự phòng — [ADR 0005]
 
 **Index:** `(country, sort)`
 
-**Còn nợ:** `name` và `hours` chỉ chứa được một ngôn ngữ. Bản đóng gói trong app (`app/src/hotlines.ts`) đã có đủ en/vi/ja; trước khi app đọc bảng này (hiện chưa đọc) phải thêm bản dịch cho nó.
+**Còn nợ:** `name` và `hours` chỉ chứa được một ngôn ngữ. Bản đóng gói trong app (`app/src/hotlines.ts`) đã có đủ en/vi/ja; trước khi app đọc bảng này (hiện chưa đọc) phải thêm bản dịch cho nó. Bảng cũng chưa có cột cho số nhắn tin (`sms`) và nhóm dưới 18 (`minor`) mà bản đóng gói đã có — thêm cùng lúc. Nguồn từng số: [hotlines-sources.md](./hotlines-sources.md).
 
 ## `entries`
 

@@ -377,11 +377,21 @@ const vi = {
 
   /** Hotline screen (help.tsx). Line names and hours are in hotlines.ts. */
   help: {
-    intro: 'Nếu bạn hoặc ai đó đang gặp nguy hiểm ngay lúc này, gọi cấp cứu.',
+    intro:
+      'Nếu bạn đang nghĩ tới chuyện làm hại bản thân, hoặc thấy mình không an toàn, bạn không phải chịu một mình. Gọi một số dưới đây, hoặc nhắn cho một người bạn tin. Đang gặp nguy hiểm ngay lúc này thì gọi cấp cứu.',
+    disclaimer: 'Tearnote không phải dịch vụ khẩn cấp và không thay thế chăm sóc của chuyên gia.',
+    callNote: 'Nút Gọi mở màn quay số với số đã điền sẵn; bạn bấm gọi ở đó.',
     call: (phone: string) => `Gọi ${phone}`,
     callA11y: (name: string, phone: string) => `Gọi ${name}, số ${phone}`,
+    text: (phone: string) => `Nhắn tin ${phone}`,
+    textA11y: (name: string, phone: string) => `Nhắn tin cho ${name}, số ${phone}`,
+    minorGroup: 'Dưới 18 tuổi',
+    offHoursVN: 'Ngoài giờ trực của Ngày Mai, nếu đang nguy hiểm thì gọi 115.',
+    findHelpline: 'Tìm đường dây ở nước bạn (findahelpline.com)',
+    otherCountries: 'Nước khác',
     openWebsite: (name: string) => `Mở trang web ${name}`,
     footer: 'Danh sách có sẵn trong máy, mở được cả khi không có mạng. Số nào không gọi được thì thử số khác.',
+    reviewed: (date: string) => `Danh sách được soát lần cuối ngày ${date}.`,
   },
   validation: {
     emailInvalid: 'Email chưa đúng dạng.',

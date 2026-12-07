@@ -21,7 +21,7 @@ const ja: Dictionary = {
     loading: '読み込み中…',
     keep: '残す',
     needHelp: '助けが必要なとき',
-    help: '相談する',
+    help: '相談先',
     needHelpHint: '相談窓口の電話番号。オフラインでも開けます',
     thanked: 'お礼済み',
     autoTranslated: '自動翻訳済み',
@@ -361,11 +361,21 @@ const ja: Dictionary = {
   },
 
   help: {
-    intro: '自分や誰かが今まさに危険な状態なら、救急に電話してください。',
+    intro:
+      '自分を傷つけたい気持ちがあるとき、安全だと感じられないとき、ひとりで抱えなくて大丈夫です。下の番号に電話するか、信頼できる人に連絡してください。今まさに危険なら、救急に電話してください。',
+    disclaimer: 'Tearnoteは緊急サービスではなく、専門家によるケアの代わりにはなりません。',
+    callNote: '電話のボタンを押すと、番号が入った状態で電話アプリが開きます。発信はそこから行います。',
     call: (phone) => `${phone} に電話`,
     callA11y: (name, phone) => `${name}に電話、番号 ${phone}`,
+    text: (phone) => `${phone} にメッセージ`,
+    textA11y: (name, phone) => `${name}にメッセージ、番号 ${phone}`,
+    minorGroup: '18歳未満の方',
+    offHoursVN: 'Ngày Maiの受付時間外で危険なときは、115に電話してください。',
+    findHelpline: 'お住まいの国の相談先を探す（findahelpline.com）',
+    otherCountries: 'ほかの国',
     openWebsite: (name) => `${name}のウェブサイトを開く`,
     footer: 'この一覧は端末に保存されていて、オフラインでも開けます。つながらない番号があれば、別の番号を試してください。',
+    reviewed: (date) => `一覧の最終確認日：${date}`,
   },
   validation: {
     emailInvalid: 'メールアドレスの形式が正しくありません。',

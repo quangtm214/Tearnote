@@ -377,12 +377,15 @@ export function LinkRow({
   detail,
   icon,
   chevron,
+  expanded,
   onPress,
 }: {
   label: string;
   detail?: string;
   icon?: IconName;
   chevron?: boolean;
+  /** Set only on a row that folds a section open and shut. */
+  expanded?: boolean;
   onPress: () => void;
 }) {
   return (
@@ -391,6 +394,7 @@ export function LinkRow({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={detail}
+      accessibilityState={expanded === undefined ? undefined : { expanded }}
       style={({ pressed }) => [s.link, pressed && s.dim]}
     >
       <View style={s.linkRow}>
