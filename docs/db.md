@@ -324,7 +324,7 @@ Key đang dùng:
 - `language` = `vi` \| `en` \| `ja` — ngôn ngữ chọn trong Cài đặt. Thiếu key ⇒ theo ngôn ngữ máy;
   máy dùng tiếng khác ⇒ `en` (`app/src/i18n/index.ts`).
 - `help_fab_position` = JSON `{"side": "left" | "right", "lift": <số>}` — chỗ người dùng kéo nút trợ giúp
-  tới. `lift` = dp từ đáy vùng màn (trên thanh điều hướng / inset đáy) tới đáy nút; mỗi màn tự kẹp vào khoảng
+  tới. `lift` = dp từ đáy vùng màn (trên thanh điều hướng / inset đáy) tới đáy nút, đo như trên màn có thanh tab (màn mở chồng không có thanh tab nên cộng thêm chiều cao thanh tab); mỗi màn tự kẹp vào khoảng
   của nó (ít nhất `space.md` trên footer, nhiều nhất `space.md` dưới status bar), không ghi lại. Thiếu key
   hoặc giá trị đọc không được ⇒ góc dưới phải (`fabPosition` trong `app/src/validation.ts`).
 - `sync_user` = user id mà các dấu `synced_at` / `remote` trên máy đang nói tới; `''` hoặc thiếu = chưa sync với ai.

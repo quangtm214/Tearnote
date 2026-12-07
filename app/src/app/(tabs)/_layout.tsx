@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { album, radius, space, text, touch } from '@/theme';
-import { FocusPressable, type IconName } from '@/ui';
+import { FocusPressable, setTabBarHeight, type IconName } from '@/ui';
 
 /**
  * The active tab gets a filled icon — `ink` and `pencil` are too close to rely on color alone.
@@ -26,7 +26,11 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: album.page } }}
       tabBar={({ state, navigateToTab, insets }) => (
-        <View style={[s.bar, { paddingBottom: insets.bottom }]} accessibilityRole="tablist">
+        <View
+          style={[s.bar, { paddingBottom: insets.bottom }]}
+          accessibilityRole="tablist"
+          onLayout={(e) => setTabBarHeight(e.nativeEvent.layout.height - insets.bottom)}
+        >
           {TABS.map((tab) => {
             const selected = state.routes[state.index].name === tab.name;
             const color = selected ? album.ink : album.pencil;
