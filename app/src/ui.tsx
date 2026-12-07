@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { router, useFocusEffect, type Href } from 'expo-router';
+import { router, useFocusEffect, useSegments, type Href } from 'expo-router';
 import {
   createContext,
   useCallback,
@@ -588,6 +588,7 @@ export function ScreenFooter({ children }: { children?: ReactNode }) {
   const footer = useRef<HostInstance>(null);
   const layer = useRef<HostInstance>(null);
   const insets = useSafeAreaInsets();
+  const inTabs = useSegments()[0] === '(tabs)';
   const [anchor, setAnchor] = useState<FabAnchor | null>(null);
   // Measured on screen, not from onLayout: an absolute child is placed inside the parent's padding
   // (the SafeAreaView top inset), while onLayout y counts from outside it.
@@ -606,7 +607,7 @@ export function ScreenFooter({ children }: { children?: ReactNode }) {
         {children}
       </View>
       <View ref={layer} style={StyleSheet.absoluteFill} pointerEvents="box-none" onLayout={measure}>
-        {anchor ? <HelpFab {...anchor} /> : null}
+        {anchor ? <HelpFab {...anchor} extra={inTabs ? 0 : tabBarHeight} /> : null}
       </View>
     </>
   );
@@ -614,6 +615,15 @@ export function ScreenFooter({ children }: { children?: ReactNode }) {
 
 /** Bottom padding for a scroll area so its last line can scroll clear of the help FAB. */
 export const FAB_CLEARANCE = touch.min + space.md + space.sm;
+
+/**
+ * Height of the tab bar above the bottom inset, set by the tab layout. A screen opened over the tabs has no
+ * bar, so `lift` is raised by this much to keep the FAB where it was on the tabs, not where the bar would be.
+ */
+export let tabBarHeight = 0;
+export const setTabBarHeight = (h: number) => {
+  tabBarHeight = h;
+};
 
 /** dp range for `lift` on this screen: `md` above the footer at least, `md` under the status bar at most. */
 type FabAnchor = { minLift: number; maxLift: number };
@@ -679,10 +689,10 @@ export const fabScrollProps = {
  * side and keeps its height. `lift` is kept from the bottom of the screen area, so it sits in the same spot
  * on every screen unless this screen's footer pushes it up.
  */
-function HelpFab({ minLift, maxLift }: FabAnchor) {
+function HelpFab({ minLift, maxLift, extra }: FabAnchor & { extra: number }) {
   const { position, collapsed } = useSyncExternalStore(subscribeFab, fabSnapshot);
   const { side } = position;
-  const lift = Math.max(minLift, Math.min(position.lift, maxLift));
+  const lift = Math.max(minLift, Math.min(position.lift + extra, maxLift));
   const { width: screenWidth } = useWindowDimensions();
   const [keyboard, setKeyboard] = useState(Keyboard.isVisible());
   const [dragging, setDragging] = useState(false);
@@ -712,7 +722,7 @@ function HelpFab({ minLift, maxLift }: FabAnchor) {
     });
     const end = (dx: number, dy: number) => {
       const p = at(dx, dy);
-      const next: FabPosition = { side: p.x + width / 2 < screenWidth / 2 ? 'left' : 'right', lift: Math.round(p.lift) };
+      const next: FabPosition = { side: p.x + width / 2 < screenWidth / 2 ? 'left' : 'right', lift: Math.max(0, Math.round(p.lift - extra)) };
       setSetting(FAB_KEY, JSON.stringify(next));
       setFab({ position: next });
       setDragging(false);
@@ -729,7 +739,7 @@ function HelpFab({ minLift, maxLift }: FabAnchor) {
       onPanResponderTerminate: (_e, g) => end(g.dx, g.dy),
       onPanResponderTerminationRequest: () => false,
     });
-  }, [side, lift, minLift, maxLift, screenWidth, width, offset]);
+  }, [side, lift, minLift, maxLift, extra, screenWidth, width, offset]);
 
   if (keyboard) return null;
   return (
