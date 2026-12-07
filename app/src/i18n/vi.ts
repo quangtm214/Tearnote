@@ -46,7 +46,8 @@ const vi = {
   strangers: {
     title: 'Lời cho người lạ',
     intro: 'Lời bạn viết sẽ tới một người lạ vừa khóc vì chuyện tương tự. Hai bên không biết nhau.',
-    rules: 'Cần đăng nhập. Tối đa 5 lời trong 24 giờ. Lời được duyệt trước khi gửi đi.',
+    rules:
+      'Cần tài khoản để gửi. Tối đa 5 lời trong 24 giờ. AI kiểm tra từng lời trước khi gửi đi; lời đáng ngờ hoặc bị báo cáo thì người vận hành xem lại.',
     wordsYouWroteDetail: 'Xem lại, hoặc thu hồi lời đã viết.',
     writeOne: 'Viết một lời',
   },
@@ -245,10 +246,16 @@ const vi = {
     title: 'Viết một lời cho người lạ',
     doneTitle: 'Đã nhận lời của bạn',
     doneDetail:
-      'Lời này sẽ được duyệt trước, rồi mới tới tay một người lạ. Muốn thu hồi thì vào Viết lời → Lời bạn đã viết.',
+      'Lời này sẽ được AI kiểm tra, thường trong vòng một ngày, rồi mới tới tay một người lạ. Muốn thu hồi thì vào Viết lời → Lời bạn đã viết.',
     done: 'Xong',
     intro: 'Lời này sẽ tới một người lạ vừa khóc vì chuyện tương tự. Hai bên không biết nhau.',
-    guidance: 'Kể điều từng giúp bạn, không cần khuyên. Đừng để lại tên, số điện thoại hay tài khoản mạng xã hội.',
+    writingRulesTitle: 'Quy tắc khi viết',
+    writingRules: [
+      'Kể điều từng giúp bạn; không cần khuyên, không phán xét.',
+      'Không viết về cách làm hại bản thân; tránh “rồi sẽ ổn thôi” hay “đừng khóc nữa”.',
+      'Không xúc phạm, không nội dung tình dục, không quảng cáo.',
+      'Không để lại tên, số điện thoại, địa chỉ hay tài khoản mạng xã hội.',
+    ],
     inputLabel: 'Lời cho người lạ',
     inputPlaceholder: 'Viết điều bạn từng muốn nghe.',
     counterA11y: (n: number, max: number) => `${n} trên ${max} ký tự`,
@@ -259,7 +266,7 @@ const vi = {
       `Chọn 1 hoặc ${max}. Lời hợp với bất kỳ ai đang buồn thì chọn “${unknownLabel}”.`,
     /** `others`: languages the Comfort will be translated into — every language except the one the writer chose. */
     consent: (others: Lang[]) =>
-      `Bấm Gửi là bạn đồng ý: lời này được duyệt, dịch sang ${joinList(others.map((lang) => LANG_NAMES[lang]))}, rồi gửi ẩn danh tới người lạ. Thu hồi được trong Viết lời → Lời bạn đã viết; ai đã nhận thì vẫn giữ bản của họ.`,
+      `Bấm Gửi là bạn đồng ý: AI kiểm tra lời này và dịch sang ${joinList(others.map((lang) => LANG_NAMES[lang]))}, rồi gửi ẩn danh tới người lạ. Thu hồi được trong Viết lời → Lời bạn đã viết; ai đã nhận thì vẫn giữ bản của họ.`,
     signInAgain: 'Đăng nhập lại',
     send: 'Gửi',
     sending: 'Đang gửi…',
@@ -297,7 +304,7 @@ const vi = {
     title: 'Tài khoản',
     // Depends on where the modal was opened from.
     intro: {
-      send: 'Đăng nhập để gửi lời này. Lời bạn viết vẫn còn nguyên.',
+      send: 'Đăng nhập để gửi lời này. Lời bạn viết vẫn còn đây cho tới khi đóng app.',
       mine: 'Lời bạn viết được giữ theo tài khoản.',
       settings: 'Chỉ cần khi viết lời cho người lạ hoặc sao lưu nhật ký. Người đọc không thấy email của bạn.',
       sync: 'Đăng nhập để sao lưu nhật ký. Đổi máy thì đăng nhập lại là có lại những lần khóc.',

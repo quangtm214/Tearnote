@@ -56,7 +56,8 @@ const en: Dictionary = {
   strangers: {
     title: 'Words for a stranger',
     intro: 'Your words will reach a stranger who just cried over something similar. Neither of you knows who the other is.',
-    rules: 'Requires signing in. You can send up to 5 in 24 hours. Words are reviewed before they are sent.',
+    rules:
+      "You need an account to send. Up to 5 in 24 hours. AI checks each one before it's sent; anything doubtful or reported is reviewed by a person.",
     wordsYouWroteDetail: 'Read them again, or withdraw them.',
     writeOne: 'Write to a stranger',
   },
@@ -250,11 +251,17 @@ const en: Dictionary = {
     title: 'Write words for a stranger',
     doneTitle: 'Your words were received',
     doneDetail:
-      "They'll be reviewed first, then reach a stranger. To withdraw them, go to For strangers → Words you wrote.",
+      'AI will check these words, usually within a day, before they reach a stranger. To withdraw them, go to For strangers → Words you wrote.',
     done: 'Done',
     intro:
       'Your words will reach a stranger who just cried over something similar. Neither of you knows who the other is.',
-    guidance: "Share what once helped you — no advice needed. Don't include names, phone numbers or social media handles.",
+    writingRulesTitle: 'Rules for writing',
+    writingRules: [
+      'Share what once helped you; no advice, no judgment.',
+      'Nothing about ways to self-harm; avoid “it’ll be fine” or “stop crying”.',
+      'No insults, sexual content or ads.',
+      'No names, phone numbers, addresses or social media handles.',
+    ],
     inputLabel: 'Words for a stranger',
     inputPlaceholder: 'Write what you once needed to hear.',
     counterA11y: (n, max) => `${n} of ${max} characters`,
@@ -264,7 +271,7 @@ const en: Dictionary = {
     pickTags: (max, unknownLabel) =>
       `Pick 1 or ${max}. If it fits anyone who is sad, pick “${unknownLabel}”.`,
     consent: (others) =>
-      `By tapping Send, you agree that your words will be reviewed, translated into ${joinList(others.map((lang) => LANG_NAMES[lang]))}, and sent anonymously to strangers. You can withdraw them in For strangers → Words you wrote; anyone who already received them keeps their copy.`,
+      `By tapping Send, you agree that AI checks these words and translates them into ${joinList(others.map((lang) => LANG_NAMES[lang]))}, then they are sent anonymously to strangers. You can withdraw them in For strangers → Words you wrote; anyone who already received them keeps their copy.`,
     signInAgain: 'Sign in again',
     send: 'Send',
     sending: 'Sending…',
@@ -299,7 +306,7 @@ const en: Dictionary = {
   account: {
     title: 'Account',
     intro: {
-      send: 'Sign in to send these words. What you wrote stays as it is.',
+      send: 'Sign in to send these words. What you wrote stays here until you close the app.',
       mine: 'Words you write are kept with your account.',
       settings: 'Only needed to write words for strangers or back up your journal. Readers never see your email.',
       sync: 'Sign in to back up your journal. On a new phone, sign in again to get your cries back.',
