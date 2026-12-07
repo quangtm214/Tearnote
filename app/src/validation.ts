@@ -7,8 +7,8 @@ import { MAX_COMFORT_TAGS } from '@/tags';
 
 // Must match Supabase Auth's "Minimum password length" setting.
 // Changing these means editing `passwordTooShort` / `common.passwordHint` / `tagsTooMany` in all three dictionaries
-// (6 / 6 / 2 are hardcoded there).
-export const MIN_PASSWORD = 6;
+// (10 / 10 / 2 are hardcoded there).
+export const MIN_PASSWORD = 10;
 // Change together with CHECK `char_length(body) between 20 and 500` and
 // `array_length(tags,1) between 1 and 2` in supabase/migrations/0001_init.sql.
 export const MIN_COMFORT_LENGTH = 20;
@@ -28,7 +28,8 @@ const password = z.string().min(MIN_PASSWORD, 'passwordTooShort');
 export const loginForm = z.object({ email, password: z.string().min(1, 'passwordRequired') });
 
 // No "repeat password" field: TextField `password` has an eye button to check what was typed.
-export const registerForm = z.object({ email, password });
+// `boolean().refine`, not `literal(true)`: the input type stays `boolean` for useFormCheck.
+export const registerForm = z.object({ email, password, adult: z.boolean().refine((v) => v, 'adultRequired') });
 export const newPasswordForm = z.object({ password });
 
 export const comfortDraft = z.object({

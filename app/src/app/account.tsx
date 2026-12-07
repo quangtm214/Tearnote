@@ -12,13 +12,17 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AuthError } from '@supabase/supabase-js';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { t } from '@/i18n';
+import { POLICY_VERSION, PRIVACY_URL } from '@/legal';
 import { authErrorField, authErrorText, supabase } from '@/supabase';
 import { enableSync, requestSync, unlockBackup } from '@/sync';
-import { album, pencil, space, text } from '@/theme';
+import { album, pencil, space, text, touch } from '@/theme';
 import {
   FAB_CLEARANCE,
+  FieldError,
+  FocusPressable,
   FormScrollView,
   LinkRow,
   Pill,
@@ -51,6 +55,8 @@ export default function AccountScreen() {
   const [mode, setMode] = useState<Mode>('signIn');
   const [email, setEmail] = useState(params.email ?? '');
   const [password, setPassword] = useState('');
+  // Kept when switching modes, like the email.
+  const [adult, setAdult] = useState(false);
   const [busy, setBusy] = useState(false);
   // scrypt in pure JS takes seconds on a phone: say why the button spins.
   const [unlocking, setUnlocking] = useState(false);
@@ -61,7 +67,7 @@ export default function AccountScreen() {
   const passwordRef = useRef<TextInputInstance>(null);
   // One check per mode, so switching modes starts quiet again.
   const signInCheck = useFormCheck(loginForm, { email, password });
-  const createCheck = useFormCheck(registerForm, { email, password });
+  const createCheck = useFormCheck(registerForm, { email, password, adult });
   const form = mode === 'create' ? createCheck : signInCheck;
 
   useEffect(() => {
@@ -133,13 +139,16 @@ export default function AccountScreen() {
   async function create() {
     const result = createCheck.submit();
     if (!('data' in result)) return;
-    const credentials = result.data;
+    // `adult` stays on the device: the tick is what lets the form send, and policy_version on the
+    // account is the record that it was ticked.
+    const credentials = { email: result.data.email, password: result.data.password };
+    const metadata = { policy_version: POLICY_VERSION };
     // With an anonymous session, UPGRADE that user instead of creating a new one: deliveries are keyed
     // by user id, so a new user loses "which Comforts were received", resets the 3/24h quota, and may
     // receive the same Comforts again. signUp is only for when there is no session.
     const { data: sessionData } = await supabase.auth.getSession();
     if (sessionData.session?.user.is_anonymous === true) {
-      const { data, error } = await supabase.auth.updateUser(credentials);
+      const { data, error } = await supabase.auth.updateUser({ ...credentials, data: metadata });
       if (error) return report(error, t.account.createError);
       // updateUser never returns a session. While verification is pending the address is in new_email;
       // if it changed immediately (verification off), refresh the JWT so is_anonymous becomes false —
@@ -148,7 +157,7 @@ export default function AccountScreen() {
       await supabase.auth.refreshSession();
       return finish(credentials.password);
     }
-    const { data, error } = await supabase.auth.signUp(credentials);
+    const { data, error } = await supabase.auth.signUp({ ...credentials, options: { data: metadata } });
     if (error) return report(error, t.account.createError);
     // With email verification on, Supabase hides an existing address: no error, but a user with no identities.
     if (data.user?.identities?.length === 0) {
@@ -217,6 +226,7 @@ export default function AccountScreen() {
   // The server's (or "Forgot password?"'s) answer first: it is newer than the form check and says more.
   const emailError = (server?.field === 'email' ? server.message : null) ?? form.errorOf('email');
   const passwordError = (server?.field === 'password' ? server.message : null) ?? form.errorOf('password');
+  const adultError = createCheck.errorOf('adult');
   const formError = server?.field === 'form' ? <Text style={s.error}>{server.message}</Text> : null;
 
   return (
@@ -299,6 +309,31 @@ export default function AccountScreen() {
                 editable={!busy}
               />
               {mode === 'signIn' ? <LinkRow label={t.account.forgot} onPress={forgot} /> : null}
+              {mode === 'create' ? (
+                <>
+                  <FocusPressable
+                    onPress={() => setAdult(!adult)}
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: adult }}
+                    // Without it the icon glyph is read as part of the label.
+                    accessibilityLabel={t.account.adult}
+                    style={({ pressed }) => [s.tick, pressed && s.dim]}
+                  >
+                    <MaterialCommunityIcons
+                      name={adult ? 'checkbox-marked-outline' : 'checkbox-blank-outline'}
+                      size={24}
+                      color={album.ink}
+                    />
+                    <Text style={s.tickText}>{t.account.adult}</Text>
+                  </FocusPressable>
+                  {adultError ? <FieldError message={adultError} /> : null}
+                  <LinkRow
+                    icon="file-document-outline"
+                    label={t.account.readPolicy}
+                    onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})}
+                  />
+                </>
+              ) : null}
               {formError}
             </>
           )}
@@ -322,4 +357,7 @@ const s = StyleSheet.create({
   label: { ...text.caption, color: album.pencil, marginTop: space.sm },
   resend: { flexDirection: 'row', marginTop: space.sm },
   error: { ...text.body, color: album.alert },
+  tick: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: touch.min },
+  tickText: { ...text.body, color: album.ink, flex: 1 },
+  dim: { opacity: 0.6 },
 });

@@ -1106,7 +1106,7 @@ export function TextField({
 }: TextInputProps & {
   ref?: Ref<TextInputInstance>;
   error?: string | null;
-  /** Fixed rule under the field ("At least 6 characters."); the error takes its place. Not a placeholder: that disappears while typing. */
+  /** Fixed rule under the field ("At least 10 characters."); the error takes its place. Not a placeholder: that disappears while typing. */
   hint?: string;
   /** Hidden text with a 48×48 eye button to show it; no "repeat password" field. DESIGN.md › "Ô nhập". */
   password?: boolean;
