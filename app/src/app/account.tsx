@@ -16,7 +16,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { t } from '@/i18n';
 import { POLICY_VERSION, PRIVACY_URL } from '@/legal';
-import { authErrorField, authErrorText, supabase } from '@/supabase';
+import { authErrorField, authErrorText, supabase, withTimeout } from '@/supabase';
 import { enableSync, requestSync, unlockBackup } from '@/sync';
 import { album, pencil, space, text, touch } from '@/theme';
 import {
@@ -42,6 +42,8 @@ type ServerError = { field: 'email' | 'password' | 'form'; message: string; exis
 
 // Supabase allows one confirmation email per address per 60 s.
 const RESEND_COOLDOWN_S = 60;
+// A dead connection keeps fetchWithTimeout waiting 20 s; the network calls here give up sooner. Never wrap unlockBackup (scrypt).
+const NETWORK_TIMEOUT_MS = 8000;
 
 /**
  * Sign in and create account on one modal, asked for only when needed: sending a Comfort, "Words you wrote",
@@ -131,7 +133,7 @@ export default function AccountScreen() {
   async function signIn() {
     const result = signInCheck.submit();
     if (!('data' in result)) return;
-    const { error } = await supabase.auth.signInWithPassword(result.data);
+    const { error } = await withTimeout(supabase.auth.signInWithPassword(result.data), NETWORK_TIMEOUT_MS);
     if (error) return report(error, t.account.signInError);
     await finish(result.data.password);
   }
@@ -146,18 +148,24 @@ export default function AccountScreen() {
     // With an anonymous session, UPGRADE that user instead of creating a new one: deliveries are keyed
     // by user id, so a new user loses "which Comforts were received", resets the 3/24h quota, and may
     // receive the same Comforts again. signUp is only for when there is no session.
-    const { data: sessionData } = await supabase.auth.getSession();
+    const { data: sessionData } = await withTimeout(supabase.auth.getSession(), NETWORK_TIMEOUT_MS);
     if (sessionData.session?.user.is_anonymous === true) {
-      const { data, error } = await supabase.auth.updateUser({ ...credentials, data: metadata });
+      const { data, error } = await withTimeout(
+        supabase.auth.updateUser({ ...credentials, data: metadata }),
+        NETWORK_TIMEOUT_MS,
+      );
       if (error) return report(error, t.account.createError);
       // updateUser never returns a session. While verification is pending the address is in new_email;
       // if it changed immediately (verification off), refresh the JWT so is_anonymous becomes false —
       // otherwise RLS still treats the user as anonymous and blocks writing.
       if (data.user.new_email || !data.user.email) return toVerify('email_change');
-      await supabase.auth.refreshSession();
+      await withTimeout(supabase.auth.refreshSession(), NETWORK_TIMEOUT_MS);
       return finish(credentials.password);
     }
-    const { data, error } = await supabase.auth.signUp({ ...credentials, options: { data: metadata } });
+    const { data, error } = await withTimeout(
+      supabase.auth.signUp({ ...credentials, options: { data: metadata } }),
+      NETWORK_TIMEOUT_MS,
+    );
     if (error) return report(error, t.account.createError);
     // With email verification on, Supabase hides an existing address: no error, but a user with no identities.
     if (data.user?.identities?.length === 0) {
@@ -194,9 +202,10 @@ export default function AccountScreen() {
     try {
       // Expo Go gets exp://…/--/reset-password, a build gets tearnote://reset-password; both must be in
       // Supabase Auth › Redirect URLs (CLAUDE.md).
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: Linking.createURL('/reset-password'),
-      });
+      const { error } = await withTimeout(
+        supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: Linking.createURL('/reset-password') }),
+        NETWORK_TIMEOUT_MS,
+      );
       if (error) report(error, t.account.resetError);
       else showSnackbar(t.account.resetSent);
     } catch {
@@ -213,8 +222,8 @@ export default function AccountScreen() {
       // An upgraded anonymous user has no 'signup' to resend: asking for the same email change sends the mail again.
       const { error } =
         verifyType === 'email_change'
-          ? await supabase.auth.updateUser({ email: email.trim() })
-          : await supabase.auth.resend({ type: 'signup', email: email.trim() });
+          ? await withTimeout(supabase.auth.updateUser({ email: email.trim() }), NETWORK_TIMEOUT_MS)
+          : await withTimeout(supabase.auth.resend({ type: 'signup', email: email.trim() }), NETWORK_TIMEOUT_MS);
       if (error) report(error, t.account.createError);
       else showSnackbar(t.account.resent);
     } catch {
