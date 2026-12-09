@@ -339,7 +339,7 @@ export default function AccountScreen() {
           )}
         </FormScrollView>
         <ScreenFooter>
-          <PrimaryButton label={primaryLabel} onPress={submit} busy={busy} busyLabel={unlocking ? t.account.unlocking : undefined} />
+          <PrimaryButton label={primaryLabel} onPress={submit} busy={busy} busyLabel={unlocking ? t.account.unlocking : mode === 'create' ? t.account.creating : t.account.signingIn} />
         </ScreenFooter>
       </KeyboardAvoidingView>
     </SafeAreaView>

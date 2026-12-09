@@ -334,6 +334,8 @@ const en: Dictionary = {
     create: 'Create account',
     signedIn: 'Signed in.',
     unlocking: 'Preparing your journal encryption key…',
+    signingIn: 'Signing in…',
+    creating: 'Creating account…',
     signInError: "Couldn't sign in. Check your email, password and connection.",
     createError: "Couldn't create the account. Try again in a moment.",
     signInWithEmail: 'Sign in with this email',
