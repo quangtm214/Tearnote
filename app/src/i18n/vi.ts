@@ -332,6 +332,8 @@ const vi = {
     create: 'Tạo tài khoản',
     signedIn: 'Đã đăng nhập.',
     unlocking: 'Đang chuẩn bị khoá mã hoá nhật ký…',
+    signingIn: 'Đang đăng nhập…',
+    creating: 'Đang tạo tài khoản…',
     signInError: 'Không đăng nhập được. Kiểm tra lại email, mật khẩu và kết nối mạng.',
     createError: 'Không tạo được tài khoản. Thử lại sau một lát.',
     signInWithEmail: 'Đăng nhập bằng email này',

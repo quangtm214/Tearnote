@@ -318,6 +318,8 @@ const ja: Dictionary = {
     create: 'アカウントを作る',
     signedIn: 'ログインしました。',
     unlocking: '日記の暗号化キーを準備しています…',
+    signingIn: 'ログインしています…',
+    creating: 'アカウントを作成しています…',
     signInError: 'ログインできませんでした。メールアドレス、パスワード、ネットワークを確認してください。',
     createError: 'アカウントを作れませんでした。少し待ってから試してください。',
     signInWithEmail: 'このメールアドレスでログイン',
