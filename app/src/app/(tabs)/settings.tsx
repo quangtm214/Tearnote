@@ -6,8 +6,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { setComfortReceivingEnabled, isComfortReceivingEnabled } from '@/db';
 import { setLanguage, LANGS, currentLang, t, NATIVE_NAMES } from '@/i18n';
 import { CONTACT_EMAIL, PRIVACY_URL } from '@/legal';
-import { supabase } from '@/supabase';
+import { supabase, withTimeout } from '@/supabase';
 import {
+  deleteAccount,
   disableSync,
   enableSync,
   hasBackupKey,
@@ -29,6 +30,7 @@ import {
   FocusPressable,
   showSnackbar,
   ConfirmDialog,
+  FieldError,
   formatDate,
   formatTime,
   type ConfirmRequest,
@@ -43,6 +45,8 @@ export default function SettingsScreen() {
   const [syncBlocked, setSyncBlocked] = useState(false);
   const [dialog, setDialog] = useState<ConfirmRequest | null>(null);
   const [switching, setSwitching] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteFailed, setDeleteFailed] = useState(false);
 
   const readSession = useCallback(() => {
     // Local session like isRealAccount — offline users still see which account they use.
@@ -101,6 +105,32 @@ export default function SettingsScreen() {
     showSnackbar(t.settings.signedOut);
   }
 
+  function askDeleteAccount() {
+    if (deleting) return;
+    setDialog({
+      question: t.settings.deleteAccountQuestion,
+      detail: t.settings.deleteAccountConfirmDetail,
+      confirmLabel: t.settings.deleteAccountConfirm,
+      onConfirm: () => void removeAccount(),
+    });
+  }
+
+  async function removeAccount() {
+    setDeleting(true);
+    setDeleteFailed(false);
+    try {
+      // Long ceiling: a big backup means many Storage deletes. A retry after a timeout is safe (deleteAccount is repeatable).
+      await withTimeout(deleteAccount(), 60_000);
+    } catch {
+      setDeleting(false);
+      return setDeleteFailed(true);
+    }
+    setDeleting(false);
+    setEmail(null);
+    setSyncOn(false);
+    showSnackbar(t.settings.accountDeleted);
+  }
+
   const syncDetail = switching
     ? t.common.loading
     : !syncOn
@@ -143,6 +173,13 @@ export default function SettingsScreen() {
               </View>
             </View>
             <LinkRow icon="logout" label={t.settings.signOut} detail={t.settings.signOutDetail} onPress={signOut} />
+            <LinkRow
+              icon="account-remove-outline"
+              label={t.settings.deleteAccount}
+              detail={deleting ? t.settings.deletingAccount : t.settings.deleteAccountDetail}
+              onPress={askDeleteAccount}
+            />
+            {deleteFailed ? <FieldError message={t.settings.deleteAccountFailed} /> : null}
           </>
         ) : (
           <LinkRow

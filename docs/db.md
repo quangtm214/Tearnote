@@ -26,6 +26,8 @@ Viết Comfort đòi tài khoản thật vì đó là thứ duy nhất người 
 
 Xoá dữ liệu ⇒ `on delete cascade` ⇒ Comfort của họ biến mất khỏi pool. Đúng quyền thu hồi mà spec §5.2 yêu cầu. Người đã nhận vẫn giữ bản sao trong SQLite máy mình.
 
+Tự xoá tài khoản: RPC `delete_my_account()` (`0008_delete_account.sql`; SECURITY DEFINER, `search_path` ghim, chỉ `authenticated` được gọi) xoá dòng `auth.users` của người gọi rồi để cascade lo phần còn lại. Từ chối khi chưa đăng nhập và với tài khoản tác giả seed (`00000000-0000-0000-0000-0000000000aa`). Cascade **không** tới Storage nên app (`deleteAccount` trong `app/src/sync.ts`) xoá dòng `entries` + file ở bucket `entry-attachments` trước, gọi RPC sau, rồi đăng xuất cục bộ; hỏng giữa chừng thì bấm lại (mọi bước lặp được). Nhật ký trong SQLite máy vẫn giữ.
+
 ## Kiểu chung
 
 | Kiểu | Giá trị |

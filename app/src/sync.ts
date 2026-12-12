@@ -426,3 +426,28 @@ export async function disableSync(): Promise<boolean> {
     emit();
   }
 }
+
+/**
+ * Deletes the signed-in real account: server copy first (the RPC cascade does not reach Storage), then the
+ * account (`delete_my_account`, migration 0008), then the local session. Throws on failure; every step is
+ * safe to repeat, so the caller can just offer a retry. The journal on this device is kept.
+ */
+export async function deleteAccount(): Promise<void> {
+  disabling = true;
+  try {
+    await running;
+    const { data, error: userError } = await supabase.auth.getUser();
+    if (userError || !data.user || data.user.is_anonymous) throw userError ?? new Error('no real account');
+    await deleteServerCopy(data.user.id);
+    const { error } = await supabase.rpc('delete_my_account');
+    if (error) throw error;
+    locked = false;
+    await SecureStore.deleteItemAsync(keyItem(data.user.id));
+    forget();
+    // The user is already gone on the server: sign out locally only, no request to revoke the token.
+    await supabase.auth.signOut({ scope: 'local' });
+  } finally {
+    disabling = false;
+    emit();
+  }
+}

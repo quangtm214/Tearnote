@@ -172,6 +172,14 @@ const en: Dictionary = {
     account: 'Account',
     signOut: 'Sign out',
     signOutDetail: 'Your journal stays on this phone.',
+    deleteAccount: 'Delete account',
+    deleteAccountDetail: 'Permanently deletes your account and everything of yours on the server.',
+    deleteAccountQuestion: 'Delete your account?',
+    deleteAccountConfirmDetail: 'Your account, your encrypted backup and all the words you wrote for strangers will be deleted from the server and cannot be recovered. The cries on this phone stay as they are; words a stranger already received stay on their phone.',
+    deleteAccountConfirm: 'Delete account permanently',
+    deletingAccount: 'Deleting your account…',
+    accountDeleted: 'Account deleted.',
+    deleteAccountFailed: 'Could not delete your account. Check your connection and try again.',
     signInDetail: 'Not signed in. Only needed to write words for strangers or back up your journal.',
     language: 'Language',
     sync: 'Back up journal',
@@ -221,7 +229,7 @@ const en: Dictionary = {
     who: 'Strangers read the words you write but never learn who you are. The people running Tearnote can read written and reported words to moderate them. Your backup is encrypted with your password; a longer password is harder to guess.',
     deleteTitle: 'Deleting',
     delete:
-      'Deleting a cry deletes its backup too. Turning off backup deletes the whole backup from the server; the journal on this phone stays. Signing out deletes nothing from the server. Your email and the words you wrote, including words you withdrew or that were not sent, stay on the server.',
+      'Deleting a cry deletes its backup too. Turning off backup deletes the whole backup from the server; the journal on this phone stays. Signing out deletes nothing from the server. To delete everything, go to Settings › Delete account: your email, backup and all the words you wrote, including withdrawn ones, are deleted from the server; the journal on this phone stays.',
     notCare:
       'Tearnote is a place to write things down and receive kind words. It is not an emergency service and does not replace professional care.',
     readPolicy: 'Read the full privacy policy',
