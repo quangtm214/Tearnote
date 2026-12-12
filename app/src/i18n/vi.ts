@@ -244,7 +244,7 @@ const vi = {
       'Bấm nhận thì chuyện bạn đã chọn được gửi lên máy chủ để tìm lời hợp; ghi chú, ảnh và ghi âm thì không.',
     report: 'Báo cáo lời này',
     reportTitle: 'Lời này có vấn đề gì?',
-    reportNote: 'Người viết không biết ai đã báo cáo. Lời này sẽ biến khỏi máy bạn.',
+    reportNote: 'Người viết không biết ai đã báo cáo. Lời này sẽ biến khỏi máy bạn. Chọn lý do nào khác ngoài "Không hợp với chuyện của mình" thì bạn sẽ không nhận lời nào của người viết này nữa.',
     reportReasons: {
       worse: 'Đọc xong thấy tệ hơn',
       harmful: 'Làm tổn thương, xúc phạm, hoặc nhắc tới chuyện tự hại',
