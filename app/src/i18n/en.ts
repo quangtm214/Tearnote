@@ -249,7 +249,7 @@ const en: Dictionary = {
       'Tapping sends the topics you picked to the server to find fitting words; your notes, photos and voice notes are not sent.',
     report: 'Report these words',
     reportTitle: "What's wrong with these words?",
-    reportNote: "The writer won't know who reported it. These words will disappear from your phone.",
+    reportNote: "The writer won't know who reported it. These words will disappear from your phone. If you pick any reason other than \"Doesn't fit what I went through\", you won't receive words from this writer again.",
     reportReasons: {
       worse: 'It made me feel worse',
       harmful: 'Hurtful, insulting, or mentions self-harm',
