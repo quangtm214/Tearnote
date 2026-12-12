@@ -4,7 +4,7 @@
 - [English](#english)
 - [日本語](#日本語)
 
-Ngày hiệu lực · Effective date · 施行日: **2026-12-03** (`POLICY_VERSION` trong `app/src/legal.ts`)
+Ngày hiệu lực · Effective date · 施行日: **2026-12-13** (`POLICY_VERSION` trong `app/src/legal.ts`)
 
 <!-- Keep in step with the "Your data" screen (privacy.* in app/src/i18n/*.ts) and with what the app and server really do. -->
 
@@ -34,20 +34,20 @@ Mỗi lần mở app, app tải danh sách chuyện (Tag) từ máy chủ; việ
 
 Dữ liệu trên chỉ dùng để chạy đúng tính năng bạn dùng: giao lời động viên, kiểm duyệt và dịch lời viết, giữ tài khoản, sao lưu nhật ký, xử lý báo cáo.
 
-Cơ sở pháp lý: [CƠ SỞ PHÁP LÝ THEO NƯỚC PHÁT HÀNH — chủ dự án / tư vấn điền].
+Cơ sở pháp lý: sự đồng ý của bạn (Nghị định 13/2023/NĐ-CP; GDPR Điều 6(1)(a) và, với dữ liệu sức khoẻ, Điều 9(2)(a)) — bạn đồng ý khi tự bật từng tính năng (nhận lời, viết lời, sao lưu); giữ tài khoản và sao lưu còn là để thực hiện dịch vụ bạn yêu cầu (GDPR Điều 6(1)(b)). Rút lại sự đồng ý bất cứ lúc nào bằng cách tắt tính năng hoặc xoá tài khoản; việc rút lại không ảnh hưởng tới xử lý trước đó.
 
 Chuyện bạn chọn (ví dụ "Chuyện tình cảm", "Chuyện gia đình", "Cô đơn") cho biết điều bạn đang trải qua, nên có thể được coi là dữ liệu về sức khoẻ tinh thần.
 
 ### 5. Bên xử lý dữ liệu
 
-- **Supabase** — cơ sở dữ liệu, đăng nhập, lưu file. Vùng máy chủ: [VÙNG SUPABASE].
+- **Supabase** — cơ sở dữ liệu, đăng nhập, lưu file. Vùng máy chủ: Singapore (AWS ap-southeast-1).
 - **Anthropic** (Mỹ) — AI kiểm tra và dịch lời viết cho người lạ. Chỉ thấy lời viết, không thấy nhật ký.
 - **Expo** — giao bản cập nhật app.
 - **Apple / Google** — cửa hàng ứng dụng.
 
 ### 6. Chuyển dữ liệu ra nước ngoài
 
-Lời viết được gửi sang Mỹ (Anthropic). Dữ liệu trên máy chủ nằm ở [VÙNG SUPABASE].
+Lời viết được gửi sang Mỹ (Anthropic). Dữ liệu trên máy chủ nằm ở Singapore (AWS ap-southeast-1).
 
 ### 7. Ai đọc được
 
@@ -112,20 +112,20 @@ Each time the app opens it downloads the list of topics (Tags) from the server; 
 
 This data is used only to run the feature you use: delivering kind words, moderating and translating written words, keeping your account, backing up your journal, handling reports.
 
-Legal basis: [LEGAL BASIS FOR THE RELEASE COUNTRY — to be filled by the owner / counsel].
+Legal basis: your consent (Vietnam Decree 13/2023/ND-CP; GDPR Art. 6(1)(a) and, for health data, Art. 9(2)(a)) — you give it by turning on each feature yourself (receiving words, writing words, backup); keeping your account and backup is also needed to provide the service you asked for (GDPR Art. 6(1)(b)). You can withdraw consent at any time by turning the feature off or deleting your account; withdrawal does not affect processing before it.
 
 The topics you pick (for example "Love life", "Family matters", "Feeling lonely") say what you are going through, so they may count as mental-health data.
 
 ### 5. Processors
 
-- **Supabase** — database, sign-in, file storage. Server region: [SUPABASE REGION].
+- **Supabase** — database, sign-in, file storage. Server region: Singapore (AWS ap-southeast-1).
 - **Anthropic** (US) — AI that checks and translates words written for strangers. It sees only those words, never your journal.
 - **Expo** — delivers app updates.
 - **Apple / Google** — app stores.
 
 ### 6. Transfers abroad
 
-Written words are sent to the US (Anthropic). Server data is stored in [SUPABASE REGION].
+Written words are sent to the US (Anthropic). Server data is stored in Singapore (AWS ap-southeast-1).
 
 ### 7. Who can read it
 
@@ -190,20 +190,20 @@ Tearnoteは[運営者名／団体名]（[国]）が運営しています。お�
 
 これらのデータは、使った機能を動かすためだけに使います：ことばを届ける、書かれたことばを確認・翻訳する、アカウントを保つ、日記をバックアップする、報告に対応する。
 
-法的根拠：[配信国の法令に基づく根拠 — 運営者／専門家が記入]。
+法的根拠：あなたの同意（ベトナム政令13/2023/ND-CP、GDPR第6条1項(a)、健康に関するデータは第9条2項(a)）。各機能（ことばを受け取る・書く・バックアップ）をご自身でオンにすることで同意したことになります。アカウントとバックアップの保持は、ご依頼のサービスを提供するためにも必要です（GDPR第6条1項(b)）。同意は、機能をオフにするかアカウントを削除することでいつでも撤回できます。撤回前の処理には影響しません。
 
 選んだできごとの種類（「恋愛のこと」「家族のこと」「さみしい」など）は、あなたが経験していることを表すため、心の健康に関するデータとみなされることがあります。
 
 ### 5. 処理を委託する事業者
 
-- **Supabase** — データベース、ログイン、ファイル保存。サーバーの地域：[SUPABASEの地域]。
+- **Supabase** — データベース、ログイン、ファイル保存。サーバーの地域：シンガポール（AWS ap-southeast-1）。
 - **Anthropic**（米国） — 見知らぬ人へのことばを確認・翻訳するAI。見るのはそのことばだけで、日記は見ません。
 - **Expo** — アプリの更新の配信。
 - **Apple / Google** — アプリストア。
 
 ### 6. 国外への移転
 
-書いたことばは米国（Anthropic）に送られます。サーバーのデータは[SUPABASEの地域]に保存されます。
+書いたことばは米国（Anthropic）に送られます。サーバーのデータはシンガポール（AWS ap-southeast-1）に保存されます。
 
 ### 7. 誰が読めるか
 
