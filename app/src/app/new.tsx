@@ -482,7 +482,7 @@ export default function NewEntryScreen() {
             <LinkRow icon="close" label={t.newEntry.cancel} onPress={() => router.back()} />
           </View>
         </FormScrollView>
-        <ScreenFooter>
+        <ScreenFooter lane>
           <PrimaryButton label={t.newEntry.save} onPress={() => void save()} />
         </ScreenFooter>
       </KeyboardAvoidingView>
