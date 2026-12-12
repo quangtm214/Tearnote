@@ -142,11 +142,11 @@ const ja: Dictionary = {
     monthSummary: (month, days) => `${month}月：泣いた日は${days}日。`,
     monthEmpty: (month) => `${month}月：泣いた日はありません。`,
     levelRange: (from, to) => (to === undefined ? `${from}以上` : `${from}から${to}`),
-    legendA11y: (levels) => `色が濃いほど、たくさん泣いた日：${levels.join('、')}`,
+    legendA11y: (levels) => `色が明るいほど、重い日。数字はその日の重さの合計：${levels.join('、')}`,
     prevYear: '前の年',
     emptyYear: (year: number) => `${year}年はまだ泣いたことの記録がありません。`,
     nextYear: '次の年',
-    legendTitle: '色が濃いほど、たくさん泣いた日',
+    legendTitle: '色が明るいほど、重い日。数字はその日の重さの合計',
   },
 
   settings: {

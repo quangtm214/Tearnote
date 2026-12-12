@@ -156,11 +156,11 @@ const en: Dictionary = {
     monthSummary: (month, days) => `${MONTHS[month - 1]}: cried on ${count(days, 'day', 'days')}.`,
     monthEmpty: (month) => `${MONTHS[month - 1]}: no days with crying.`,
     levelRange: (from, to) => (to === undefined ? `${from} or more` : `${from} to ${to}`),
-    legendA11y: (levels) => `Darker means more crying that day:${levels.join(', ')}`,
+    legendA11y: (levels) => `Lighter means a heavier day. Numbers add up that day's intensity: ${levels.join(', ')}`,
     prevYear: 'Previous year',
     emptyYear: (year: number) => `No cries logged in ${year}.`,
     nextYear: 'Next year',
-    legendTitle: 'Darker means more crying that day',
+    legendTitle: 'Lighter means a heavier day. Numbers add up that day\'s intensity',
   },
 
   settings: {
