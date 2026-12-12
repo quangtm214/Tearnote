@@ -58,7 +58,7 @@ Tearnote không bán dữ liệu, không chạy quảng cáo, không phân tích
 ### 8. Lưu bao lâu
 
 - Lời bạn viết, kể cả lời đã thu hồi hoặc không được gửi đi, giữ tới khi tài khoản bị xoá.
-- Mã ẩn danh và lượt giao lời hiện chưa được tự dọn.
+- Lượt giao lời của tài khoản bị xoá cùng tài khoản. Mã ẩn danh (dùng app không đăng nhập) và lượt giao lời của nó hiện chưa được tự dọn.
 - Bản sao lưu giữ tới khi bạn tắt sao lưu hoặc tài khoản bị xoá. Xoá một lần khóc thì bản sao lưu của nó cũng bị xoá.
 - Báo cáo và danh sách chặn giữ tới khi tài khoản bị xoá.
 
@@ -136,7 +136,7 @@ Tearnote does not sell data, show ads or analyze your behavior.
 ### 8. How long it is kept
 
 - Words you wrote, including words you withdrew or that were not sent, are kept until the account is deleted.
-- Anonymous IDs and delivery records are not cleaned up automatically yet.
+- An account's delivery records are deleted with the account. Anonymous IDs (using the app without signing in) and their delivery records are not cleaned up automatically yet.
 - The backup is kept until you turn backup off or the account is deleted. Deleting a cry deletes its backup too.
 - Reports and blocks are kept until the account is deleted.
 
@@ -214,7 +214,7 @@ Tearnoteはデータを販売せず、広告を出さず、行動の分析もし
 ### 8. 保存期間
 
 - 書いたことばは、取り下げたもの、送られなかったものも含めて、アカウントが削除されるまで保存されます。
-- 匿名IDと配信の記録は、いまのところ自動では削除されません。
+- アカウントの配信の記録は、アカウントの削除とともに削除されます。匿名ID（ログインせずに使う場合）とその配信の記録は、いまのところ自動では削除されません。
 - バックアップは、オフにするかアカウントが削除されるまで保存されます。記録を削除すると、そのバックアップも削除されます。
 - 報告とブロックは、アカウントが削除されるまで保存されます。
 
