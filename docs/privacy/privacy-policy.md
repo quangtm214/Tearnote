@@ -64,7 +64,7 @@ Tearnote không bán dữ liệu, không chạy quảng cáo, không phân tích
 
 ### 9. Quyền của bạn và cách xoá
 
-Xem [Xoá tài khoản và dữ liệu](./delete-account.md). Người không có tài khoản: gửi yêu cầu qua [EMAIL LIÊN HỆ].
+Xoá tài khoản ngay trong app: Cài đặt → Xoá tài khoản. Xem [Xoá tài khoản và dữ liệu](./delete-account.md). Người không có tài khoản: gửi yêu cầu qua [EMAIL LIÊN HỆ].
 
 ### 10. Tuổi
 
@@ -142,7 +142,7 @@ Tearnote does not sell data, show ads or analyze your behavior.
 
 ### 9. Your rights and how to delete
 
-See [Deleting your account and data](./delete-account.md). Without an account: send a request to [CONTACT EMAIL].
+Delete your account in the app: Settings → Delete account. See [Deleting your account and data](./delete-account.md). Without an account: send a request to [CONTACT EMAIL].
 
 ### 10. Age
 
@@ -220,7 +220,7 @@ Tearnoteはデータを販売せず、広告を出さず、行動の分析もし
 
 ### 9. あなたの権利と削除の方法
 
-[アカウントとデータの削除](./delete-account.md)をご覧ください。アカウントがない場合：[連絡先メールアドレス]にご連絡ください。
+アプリ内で削除できます：設定 →「アカウントを削除」。[アカウントとデータの削除](./delete-account.md)もご覧ください。アカウントがない場合：[連絡先メールアドレス]にご連絡ください。
 
 ### 10. 年齢
 

@@ -165,6 +165,14 @@ const vi = {
     account: 'Tài khoản',
     signOut: 'Đăng xuất',
     signOutDetail: 'Những lần khóc vẫn nằm nguyên trên máy.',
+    deleteAccount: 'Xoá tài khoản',
+    deleteAccountDetail: 'Xoá vĩnh viễn tài khoản và mọi thứ của bạn trên máy chủ.',
+    deleteAccountQuestion: 'Xoá tài khoản?',
+    deleteAccountConfirmDetail: 'Tài khoản, bản sao lưu đã mã hoá và mọi câu động viên bạn đã viết cho người lạ sẽ bị xoá khỏi máy chủ, không lấy lại được. Những lần khóc trên máy này vẫn còn nguyên; câu động viên người lạ đã nhận thì nằm trong máy họ.',
+    deleteAccountConfirm: 'Xoá tài khoản vĩnh viễn',
+    deletingAccount: 'Đang xoá tài khoản…',
+    accountDeleted: 'Đã xoá tài khoản.',
+    deleteAccountFailed: 'Chưa xoá được tài khoản. Kiểm tra mạng rồi thử lại.',
     signInDetail: 'Chưa đăng nhập. Chỉ cần khi viết lời cho người lạ hoặc sao lưu nhật ký.',
     language: 'Ngôn ngữ',
     sync: 'Sao lưu nhật ký',
@@ -215,7 +223,7 @@ const vi = {
     who: 'Người lạ đọc lời bạn viết nhưng không biết bạn là ai. Người vận hành Tearnote đọc được lời đã viết và lời bị báo cáo để kiểm duyệt. Bản sao lưu được mã hoá bằng mật khẩu của bạn; mật khẩu càng dài càng khó dò.',
     deleteTitle: 'Xoá',
     delete:
-      'Xoá một lần khóc thì bản sao lưu của nó cũng bị xoá. Tắt sao lưu thì cả bản sao lưu trên máy chủ bị xoá; nhật ký trong máy vẫn giữ. Đăng xuất không xoá gì trên máy chủ. Email và lời bạn đã viết, kể cả lời đã thu hồi hoặc không được gửi đi, vẫn nằm trên máy chủ.',
+      'Xoá một lần khóc thì bản sao lưu của nó cũng bị xoá. Tắt sao lưu thì cả bản sao lưu trên máy chủ bị xoá; nhật ký trong máy vẫn giữ. Đăng xuất không xoá gì trên máy chủ. Muốn xoá hết, vào Cài đặt › Xoá tài khoản: email, bản sao lưu và mọi câu động viên bạn đã viết, kể cả câu đã thu hồi, bị xoá khỏi máy chủ; nhật ký trong máy vẫn giữ.',
     notCare:
       'Tearnote là chỗ để ghi lại và nhận lời động viên. Tearnote không phải dịch vụ khẩn cấp và không thay thế chăm sóc của chuyên gia.',
     readPolicy: 'Đọc chính sách quyền riêng tư đầy đủ',
