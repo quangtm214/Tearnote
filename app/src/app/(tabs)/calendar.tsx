@@ -136,7 +136,7 @@ export default function CalendarScreen() {
           <Text style={[pencil.note, s.legendTitle]}>{t.calendar.legendTitle}</Text>
           {LEVEL_LABELS.map((label, i) => (
             <View key={label} style={s.legendItem}>
-              <View style={[s.cell, { backgroundColor: album.calendar[i + 1] }]} />
+              <View style={[s.swatch, { backgroundColor: album.calendar[i + 1] }]} />
               <Text style={[pencil.note, s.legendText]}>{label}</Text>
             </View>
           ))}
@@ -165,10 +165,13 @@ function YearButton({ icon, label, disabled, onPress }: { icon: IconName; label:
 
 const CELL = 16;
 const GAP = 2;
+// Cells stretch to fill what the header and legend leave, down to CELL_MIN: the legend stays on the first screen.
+const CELL_MIN = 12;
+const CELL_MAX = 24;
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: album.page },
-  scroll: { paddingHorizontal: space.screen, paddingTop: space.lg, paddingBottom: FAB_CLEARANCE },
+  scroll: { flexGrow: 1, paddingHorizontal: space.screen, paddingTop: space.lg, paddingBottom: FAB_CLEARANCE },
   header: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -184,22 +187,27 @@ const s = StyleSheet.create({
   yearText: { ...text.button, color: album.ink },
   empty: { ...text.body, color: album.pencil, marginTop: space.lg },
 
-  grid: { flexDirection: 'row', gap: GAP },
+  // minHeight / maxHeight: flex:1 alone would collapse to nothing inside the ScrollView.
+  grid: { flex: 1, flexDirection: 'row', gap: GAP, minHeight: 20 + 31 * (CELL_MIN + GAP), maxHeight: 20 + 31 * (CELL_MAX + GAP) },
   column: { flex: 1, gap: GAP },
   // Used after pencil.note in a style array: pencil changes font per language, so it cannot be spread here.
   columnLabel: { fontSize: 14, lineHeight: 20, color: album.pencil, textAlign: 'center' },
   rowLabelSpacer: { width: 20 },
   rowLabel: {
     fontSize: 14,
-    lineHeight: CELL,
-    height: CELL,
+    lineHeight: CELL_MIN + 2,
+    flex: 1,
+    minHeight: CELL_MIN,
+    maxHeight: CELL_MAX,
+    textAlignVertical: 'center',
     marginTop: GAP,
     color: album.pencil,
     textAlign: 'right',
     width: 20,
   },
   labelToday: { color: album.ink },
-  cell: { height: CELL, minWidth: CELL, borderRadius: 3 },
+  cell: { flex: 1, minHeight: CELL_MIN, maxHeight: CELL_MAX, minWidth: CELL, borderRadius: 3 },
+  swatch: { height: CELL, width: CELL, borderRadius: 3 },
   cellToday: { borderWidth: 1.5 },
 
   legend: { flexDirection: 'row', gap: space.md, marginTop: space.lg, marginBottom: space.md, flexWrap: 'wrap' },
