@@ -150,11 +150,11 @@ const vi = {
     monthSummary: (month: number, days: number) => `Tháng ${month}: có ${days} ngày khóc.`,
     monthEmpty: (month: number) => `Tháng ${month}: không có ngày nào khóc.`,
     levelRange: (from: number, to?: number) => (to === undefined ? `từ ${from} trở lên` : `${from} đến ${to}`),
-    legendA11y: (levels: string[]) => `Càng đậm, ngày đó khóc càng nhiều:${levels.join(', ')}`,
+    legendA11y: (levels: string[]) => `Ô càng sáng, ngày đó càng nặng. Số là mức nặng cộng lại trong ngày: ${levels.join(', ')}`,
     prevYear: 'Năm trước',
     emptyYear: (year: number) => `Năm ${year} chưa có lần khóc nào.`,
     nextYear: 'Năm sau',
-    legendTitle: 'Càng đậm, ngày đó khóc càng nhiều',
+    legendTitle: 'Ô càng sáng, ngày đó càng nặng. Số là mức nặng cộng lại trong ngày',
   },
 
   settings: {

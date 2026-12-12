@@ -15,7 +15,7 @@ Giới hạn: phụ đề iOS ≤ 30 ký tự, mô tả ngắn Play ≤ 80 ký t
 >
 > • Note when it happened, how long it lasted, how heavy it felt and what it was about, or just tap Save.
 > • Your journal stays on your phone. No account needed. Optional backup is encrypted with your password.
-> • See your year at a glance: the calendar darkens on days you cried more.
+> • See your year at a glance: the calendar grows lighter on the days that weighed more.
 > • When you want, receive one anonymous message from a stranger who went through something similar. Every message is checked by AI before it is sent, and you can report any message.
 > • Write kind words for strangers yourself (account needed).
 > • Help is one tap away: emergency and support numbers that work offline.
@@ -34,7 +34,7 @@ Giới hạn: phụ đề iOS ≤ 30 ký tự, mô tả ngắn Play ≤ 80 ký t
 >
 > • Ghi lại lúc nó xảy ra, kéo dài bao lâu, nặng đến đâu và vì chuyện gì — hoặc chỉ cần bấm Lưu.
 > • Nhật ký nằm trên điện thoại của bạn. Không cần tài khoản. Sao lưu là tuỳ chọn và được mã hoá bằng mật khẩu của bạn.
-> • Nhìn cả năm một lượt: lịch đậm dần ở những ngày bạn khóc nhiều hơn.
+> • Nhìn cả năm một lượt: lịch sáng dần ở những ngày nặng lòng hơn.
 > • Khi bạn muốn, nhận một lời ẩn danh từ người lạ từng trải qua điều tương tự. Mỗi lời đều được AI kiểm tra trước khi gửi, và bạn có thể báo cáo bất kỳ lời nào.
 > • Tự viết lời ấm cho người lạ (cần tài khoản).
 > • Trợ giúp chỉ cách một lần chạm: số khẩn cấp và số hỗ trợ dùng được cả khi không có mạng.
@@ -53,7 +53,7 @@ Giới hạn: phụ đề iOS ≤ 30 ký tự, mô tả ngắn Play ≤ 80 ký t
 >
 > • いつ、どれくらい、どれほどつらく、何についてだったかを残せます。「保存」を押すだけでも大丈夫です。
 > • 記録はあなたの端末にあります。アカウントは不要です。バックアップは任意で、あなたのパスワードで暗号化されます。
-> • 一年をひと目で：たくさん泣いた日ほどカレンダーが濃くなります。
+> • 一年をひと目で：重い日ほどカレンダーが明るくなります。
 > • 望んだときに、似た経験をした見知らぬ人からの匿名のことばを一通受け取れます。すべてのことばは送られる前に AI が確認し、どのことばも報告できます。
 > • 見知らぬ人へのやさしいことばを自分で書くこともできます（アカウントが必要です）。
 > • 助けはワンタップで：オフラインでも使える緊急・相談窓口の番号。
