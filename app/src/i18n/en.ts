@@ -161,6 +161,12 @@ const en: Dictionary = {
     emptyYear: (year: number) => `No cries logged in ${year}.`,
     nextYear: 'Next year',
     legendTitle: 'Lighter means a heavier day. Numbers add up that day\'s intensity',
+    lookBackTitle: 'Last 90 days',
+    lookBackTooFew: 'Once you have a few more cries logged, this will help you look back.',
+    lookBackCount: (n: number) => `${count(n, 'cry', 'cries')}.`,
+    lookBackTopics: (labels: string) => `Most often about: ${labels}.`,
+    lookBackPeriod: { night: 'late at night', morning: 'in the morning', afternoon: 'in the afternoon', evening: 'in the evening' },
+    lookBackHours: (period: string) => `You cry most ${period}.`,
   },
 
   settings: {

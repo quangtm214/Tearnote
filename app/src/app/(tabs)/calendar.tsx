@@ -5,8 +5,8 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { listEntries, type Entry } from '@/db';
-import { t } from '@/i18n';
-import { colorLevel, THRESHOLDS, dailyTotals } from '@/calendar';
+import { t, tagLabels } from '@/i18n';
+import { colorLevel, THRESHOLDS, dailyTotals, lookBack } from '@/calendar';
 import { album, pencil, space, text, touch } from '@/theme';
 import { ScreenFooter, FAB_CLEARANCE, fabScrollProps, FocusPressable, type IconName } from '@/ui';
 
@@ -35,6 +35,7 @@ export default function CalendarScreen() {
     thisYear,
   );
   const totals = dailyTotals(entries, year);
+  const look = lookBack(entries);
   const emptyYear = totals.every((month) => month.every((day) => !day));
   // Today is marked only on the current year's grid.
   const currentMonth = year === thisYear ? today.getMonth() : -1;
@@ -141,6 +142,20 @@ export default function CalendarScreen() {
             </View>
           ))}
         </View>
+
+        {/* Below the legend, not above the grid: all 31 rows and the legend must still fit the first screen. */}
+        <View style={s.lookBack} accessible>
+          <Text style={[pencil.note, s.legendTitle]} accessibilityRole="header">{t.calendar.lookBackTitle}</Text>
+          {look ? (
+            <Text style={s.lookBackText}>
+              {t.calendar.lookBackCount(look.count)}
+              {look.tags.length ? ` ${t.calendar.lookBackTopics(tagLabels(look.tags))}` : ''}
+              {look.period ? ` ${t.calendar.lookBackHours(t.calendar.lookBackPeriod[look.period])}` : ''}
+            </Text>
+          ) : (
+            <Text style={s.lookBackText}>{t.calendar.lookBackTooFew}</Text>
+          )}
+        </View>
       </ScrollView>
       <ScreenFooter lane />
     </SafeAreaView>
@@ -213,5 +228,7 @@ const s = StyleSheet.create({
   legend: { flexDirection: 'row', gap: space.md, marginTop: space.lg, marginBottom: space.md, flexWrap: 'wrap' },
   legendTitle: { color: album.pencil, width: '100%' },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  lookBack: { marginBottom: space.md, gap: space.xs },
+  lookBackText: { ...text.body, color: album.ink },
   legendText: { color: album.pencil },
 });

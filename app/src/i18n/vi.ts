@@ -155,6 +155,12 @@ const vi = {
     emptyYear: (year: number) => `Năm ${year} chưa có lần khóc nào.`,
     nextYear: 'Năm sau',
     legendTitle: 'Ô càng sáng, ngày đó càng nặng. Số là mức nặng cộng lại trong ngày',
+    lookBackTitle: '90 ngày qua',
+    lookBackTooFew: 'Khi có thêm vài lần khóc, nơi này sẽ giúp bạn nhìn lại.',
+    lookBackCount: (n: number) => `${n} lần khóc.`,
+    lookBackTopics: (labels: string) => `Chuyện hay gặp: ${labels}.`,
+    lookBackPeriod: { night: 'đêm khuya', morning: 'buổi sáng', afternoon: 'buổi chiều', evening: 'buổi tối' },
+    lookBackHours: (period: string) => `Hay khóc nhất vào ${period}.`,
   },
 
   settings: {
