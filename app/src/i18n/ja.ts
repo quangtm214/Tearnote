@@ -147,6 +147,12 @@ const ja: Dictionary = {
     emptyYear: (year: number) => `${year}年はまだ泣いたことの記録がありません。`,
     nextYear: '次の年',
     legendTitle: '色が明るいほど、重い日。数字はその日の重さの合計',
+    lookBackTitle: 'この90日',
+    lookBackTooFew: 'もう少し記録がたまると、ここで振り返れます。',
+    lookBackCount: (n: number) => `泣いたのは${n}回。`,
+    lookBackTopics: (labels: string) => `多かったこと：${labels}。`,
+    lookBackPeriod: { night: '深夜', morning: '朝', afternoon: '午後', evening: '夜' },
+    lookBackHours: (period: string) => `いちばん多いのは${period}。`,
   },
 
   settings: {
