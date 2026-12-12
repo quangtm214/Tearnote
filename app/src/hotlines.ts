@@ -68,6 +68,31 @@ export const HOTLINES_FALLBACK: Hotline[] = [
   {
     country: 'JP',
     name: {
+      vi: 'よりそいホットライン (tư vấn mọi nỗi lo, nói tiếng Nhật; miễn phí)',
+      en: 'Yorisoi Hotline (any hardship, in Japanese; free)',
+      ja: 'よりそいホットライン（無料）',
+    },
+    phone: '0120-279-338',
+    hours: ALL_DAY,
+  },
+  {
+    country: 'JP',
+    name: {
+      vi: 'いのちの電話 (nói tiếng Nhật; miễn phí)',
+      en: 'Inochi no Denwa (in Japanese; free)',
+      ja: 'いのちの電話（無料）',
+    },
+    phone: '0120-783-556',
+    url: 'https://www.inochinodenwa.org',
+    hours: {
+      vi: '16:00–21:00 mỗi ngày; ngày 10 hằng tháng từ 8:00 đến 8:00 sáng hôm sau',
+      en: '16:00–21:00 every day; from 8:00 on the 10th of each month to 8:00 the next morning',
+      ja: '毎日16:00〜21:00、毎月10日は8:00〜翌8:00',
+    },
+  },
+  {
+    country: 'JP',
+    name: {
       vi: 'こころの健康相談統一ダイヤル (sức khoẻ tâm thần, nói tiếng Nhật)',
       en: 'こころの健康相談統一ダイヤル (mental health, in Japanese)',
       ja: 'こころの健康相談統一ダイヤル（日本語）',
@@ -82,9 +107,14 @@ export const HOTLINES_FALLBACK: Hotline[] = [
       en: 'TELL Lifeline (in English)',
       ja: 'TELL Lifeline（英語）',
     },
-    phone: '03-5774-0992',
+    phone: '0800-300-8355',
     url: 'https://telljp.com',
-    hours: { vi: '9:00–23:00', en: '9:00–23:00', ja: '9:00〜23:00' },
+    // Phone hours differ per weekday with a mid-day break (telljp.com/tell-hours), so point to the site.
+    hours: {
+      vi: 'Thay đổi theo ngày, xem telljp.com',
+      en: 'Varies by day, see telljp.com',
+      ja: '曜日により異なる（telljp.comを参照）',
+    },
   },
   { country: 'US', name: EMERGENCY, phone: '911', hours: ALL_DAY },
   {
