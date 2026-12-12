@@ -142,7 +142,7 @@ export default function CalendarScreen() {
           ))}
         </View>
       </ScrollView>
-      <ScreenFooter />
+      <ScreenFooter lane />
     </SafeAreaView>
   );
 }
