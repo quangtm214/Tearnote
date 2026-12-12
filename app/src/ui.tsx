@@ -351,7 +351,7 @@ export function VoicePlayer({ uri }: { uri: string }) {
     <FocusPressable
       onPress={toggle}
       accessibilityRole="button"
-      accessibilityLabel={t.card.listenA11y(label, Math.round(status.duration))}
+      accessibilityLabel={t.card.listenA11y(label, Math.floor(status.duration))}
       style={({ pressed }) => [s.player, pressed && s.pressedButton]}
     >
       <View style={s.disc}>
